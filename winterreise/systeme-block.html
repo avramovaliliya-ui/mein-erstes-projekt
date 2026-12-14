@@ -1,0 +1,260 @@
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet"><style>#lw{color-scheme:light;--ink:#1e1818;--eis:#d3d6da}#lw,#lw *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}#lw{background:#efe7dc;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}#lw button{font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}#lw button:hover{background:var(--ink);color:#fff6ea}#lw :focus-visible{outline:3px solid #d8475a;outline-offset:3px}#lw .haus{position:relative;overflow:hidden;background:#17181f;color:#fff3e4}#lw .buehne{position:relative;height:min(148vw,125svh);overflow:hidden;touch-action:pan-y;cursor:crosshair}#lw .buehne img,#lw .buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#lw .buehne img{object-fit:cover;object-position:50% 0}#lw .buehne::after{content:"";position:absolute;inset:auto 0 -1px;height:24%;background:linear-gradient(transparent,#17181f);pointer-events:none}#lw .satz{position:relative;z-index:3;margin-top:-34px;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px))}#lw h1{font:400 clamp(31px,8.6vw,40px)/1.1 "Gloock",Georgia,serif;letter-spacing:-.01em;margin:0;text-wrap:balance}#lw .satz p{margin:12px 0 18px;font-size:17px;max-width:31rem}#lw .tags{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:16px}#lw .tags a{color:#fff3e4;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-color:#e0677a;text-decoration-thickness:2px}#lw .tags a:hover{color:#f6b9c2}#lw .klein{position:absolute;right:12px;top:8px;font-size:13px;z-index:3;color:#fff3e4;text-shadow:0 1px 4px #000}#lw .wisch{position:absolute;left:max(5vw,16px);top:calc(min(148vw,125svh)*.41);z-index:3;margin:0;font-size:15px;font-weight:600;color:#17181f;pointer-events:none;transition:opacity .8s}@media(min-width:860px) and (min-aspect-ratio:13/10){#lw .haus{height:max(100svh,640px)}#lw .buehne{position:absolute;inset:0;height:auto}#lw .buehne img{object-position:30% 40%}#lw .buehne::after{inset:50% 45% 0 0;height:auto;background:linear-gradient(90deg,rgba(23,24,31,.78) 55%,transparent)}#lw .satz{position:absolute;left:0;bottom:0;margin:0;width:min(50vw,760px);padding:0 0 max(2.4vh,14px) max(4vw,40px);pointer-events:none}#lw .satz a{pointer-events:auto}#lw h1{font-size:clamp(32px,min(3.4vw,5.6vh),58px)}#lw .satz p{font-size:18px;margin:10px 0 14px}#lw .tags{margin-top:8px}#lw .klein{top:auto;bottom:12px;right:20px}#lw .wisch{left:max(4vw,40px);top:calc(50% - 74px)}
+}#lw section{position:relative;scroll-margin-top:0;overflow:hidden;padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}#lw h2{font:400 clamp(34px,5.2vw,60px)/1.08 "Gloock",Georgia,serif;letter-spacing:-.01em;margin:0;text-wrap:balance}#lw section>p,#lw .ein{font-size:18px;max-width:38rem;margin:14px 0 0}#lw .mitte{max-width:1180px;margin-inline:auto}#lw .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:4px;background:#8e1b2b;color:#fff6ea;font-weight:600;text-decoration:none;border:0}#lw .knopf:hover{background:#1e1818;color:#fff6ea}#lw .weg{background:linear-gradient(#e9c9cf,#f6e3df 46%,#fff 78%);padding-bottom:0;color:#1e1818}#lw .kopf{position:relative;z-index:2}#lw .land{position:absolute;left:-60px;width:max(150%,1900px);pointer-events:none}#lw #berge{bottom:150px;height:300px}#lw #wald{bottom:90px;height:190px}#lw .zug{position:relative;z-index:2;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:34px calc(-1*max(5vw,16px)) 0;padding:20px max(7vw,24px) 0}#lw .zug::-webkit-scrollbar{display:none}#lw .wagen{position:relative;flex:0 0 min(84vw,680px);scroll-snap-align:center;padding:18px 18px 22px;margin-bottom:58px;background:linear-gradient(#a32236,#8e1b2b 60%,#6f1320);border-radius:14px 14px 5px 5px;color:#fff6ea;display:grid;gap:16px}#lw .wagen::before{content:"";position:absolute;left:10px;right:10px;top:-13px;height:17px;background:#fff;border-radius:40px 50px 0 0/14px 16px 0 0}#lw .wagen::after{content:"";position:absolute;left:100%;bottom:16px;width:26px;height:9px;background:#33191d}#lw .wagen:last-child::after{display:none}#lw .scheibe{position:relative;aspect-ratio:1/1.06;overflow:hidden;border-radius:10px;border:7px solid #f3dfc6;background:#cfd6df}#lw .scheibe img{width:100%;height:100%;object-fit:cover;display:block}#lw .wagen h3{font:400 28px/1.12 "Gloock",Georgia,serif;margin:0 0 8px}#lw .wagen p{margin:0;font-size:17px}#lw .rad{position:absolute;bottom:-40px;width:56px;height:56px}#lw .rad:nth-of-type(1){left:13%}#lw .rad:nth-of-type(2){right:13%}#lw .gleis{position:absolute;left:0;right:0;bottom:0;height:78px;z-index:1;background:linear-gradient(#5b4346 0 5px,transparent 5px 16px),repeating-linear-gradient(90deg,#8a6d62 0 16px,transparent 16px 44px) 0 5px/100% 12px no-repeat,#fff}#lw .fahrt{position:relative;z-index:3;display:flex;gap:10px;justify-content:center;margin:-34px 0 0;padding-bottom:26px}#lw .fahrt button{background:#fffaf2;color:#1e1818}#lw .kugelteil{background:#8e1b2b;color:#fff3e4}#lw .zwei{display:grid;gap:34px;align-items:center}#lw .kugel{justify-self:center;width:min(84vw,470px);text-align:center}#lw .rund{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;cursor:pointer;background:#dfe6ec;border:0;padding:0;display:block;min-height:0}#lw .rund:hover{background:#dfe6ec}#lw .rund img,#lw .rund canvas{position:absolute;inset:0;width:100%;height:100%}#lw .rund img{object-fit:cover}#lw .rund i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.62),transparent 17%),radial-gradient(circle at 50% 50%,transparent 60%,rgba(60,10,24,.42) 100%)}#lw .sturm{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .35s}#lw .sturm.an{opacity:1}#lw .sockel{display:block;width:74%;margin:-9% auto 0;position:relative}#lw .wackel{animation:wackel .9s}@keyframes wackel{0%,100%{transform:none}15%{transform:rotate(-9deg) translateX(-12px)}35%{transform:rotate(8deg) translateX(12px)}55%{transform:rotate(-6deg) translateX(-8px)}78%{transform:rotate(4deg)}}#lw .kugelteil button.gross{color:#fff3e4;margin-top:16px}#lw .kugelteil button.gross:hover{background:#fff3e4;color:#8e1b2b}#lw dl{margin:26px 0 0;display:grid;gap:18px}#lw dt{font:400 24px/1.2 "Gloock",Georgia,serif}#lw dd{margin:4px 0 0;font-size:17px;max-width:34rem}#lw .tuerteil{background:#dfe4ea;color:#1e1818}#lw .tueren{position:relative;justify-self:center;width:100%;max-width:420px;aspect-ratio:1/1.75;display:grid;grid-template:1fr 1.32fr 1fr/repeat(2,minmax(0,1fr));gap:8px;padding:10px;background:#fffaf2;border-radius:8px;box-shadow:0 10px 22px rgba(50,40,60,.2)}#lw .tuer{position:relative;perspective:1000px}#lw .tuer:nth-child(3){grid-column:1/-1}#lw .offen{z-index:3}#lw .innen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:#8e1b2b;color:#fff6ea;border-radius:3px;box-shadow:inset 0 12px 18px rgba(50,6,16,.45)}#lw .innen h3{font:400 20px/1.12 "Gloock",Georgia,serif;margin:0}#lw .innen p{margin:5px 0 0;font-size:15px;line-height:1.35}#lw .innen a{color:#fff6ea;font-weight:600;min-height:44px;display:flex;align-items:center}#lw .tuer:nth-child(3) .innen{padding:22px}#lw .tuer:nth-child(3) h3{font-size:28px}#lw .tuer:nth-child(3) p{font-size:17px;max-width:24rem}#lw .front,#lw .front:hover{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:3px;background:#c9d1da url(https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/kalender.webp) no-repeat;transform-origin:0 50%;transition:transform 1s cubic-bezier(.3,.8,.3,1);backface-visibility:hidden}#lw .front::after{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset -3px -3px 7px rgba(30,24,40,.28)}#lw .front b{position:absolute;left:10px;bottom:8px;z-index:1;font:400 34px/1 "Gloock",Georgia,serif;font-variant-numeric:lining-nums;color:#fff;text-shadow:0 1px 5px #1e1818,0 0 14px rgba(30,24,24,.8)}#lw .front:hover{transform:rotateY(-18deg)}#lw .offen .front,#lw .offen .front:hover{transform:rotateY(-112deg);pointer-events:none}#lw .ichteil{background:#dfe4ea;color:#1e1818}#lw .ichteil img{width:100%;max-width:470px;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border-radius:6px;display:block;justify-self:center}#lw .kursteil{background:#fffaf2;color:#1e1818}#lw .kurse{display:grid;gap:0;margin-top:30px;border-top:2px solid #1e1818}#lw .kurs{display:grid;gap:8px 30px;padding:24px 0;border-bottom:1px solid #cdb9a8}#lw .kurs h3{font:400 32px/1.1 "Gloock",Georgia,serif;margin:0}#lw .kurs p{margin:0}#lw .von{font-size:15px;color:#6a5450}#lw .preis{font:400 30px/1.1 "Gloock",Georgia,serif;white-space:nowrap;font-variant-numeric:lining-nums}#lw .kurs h3{font-variant-numeric:lining-nums}#lw .kurs .knopf{margin-top:10px}#lw .ende{display:flex;align-items:center;justify-content:space-between;gap:14px}#lw .kurs .gabe{margin-top:12px;padding-left:14px;border-left:3px solid #8e1b2b}#lw .gabe a,#lw .auf,#lw .auf:hover{font:600 16px/1.5 "Instrument Sans",system-ui,sans-serif;color:#8e1b2b;background:none;border:0;padding:8px 0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px}#lw .gabe a{display:inline-block}#lw dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:8px;padding:clamp(20px,5vw,36px);background:#fffaf2;color:#1e1818}#lw dialog::backdrop{background:rgba(30,24,24,.72)}#lw dialog h2{font-size:clamp(27px,6vw,38px)}#lw dialog p{font-size:17px}#lw pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 "Instrument Sans",system-ui,sans-serif;background:#efe7dc;padding:16px;border-radius:5px;margin:16px 0}#lw dialog .reihe button{color:#1e1818}#lw dialog .reihe .kopier{background:#8e1b2b;color:#fff6ea;border-color:#8e1b2b}#lw .fragteil{background:#efe7dc;color:#1e1818}#lw details{border-bottom:1px solid #bfae9d}#lw summary{cursor:pointer;padding:18px 0;font:400 22px/1.25 "Gloock",Georgia,serif}#lw details p{margin:0 0 20px;font-size:17px;max-width:42rem}#lw .nacht{background:linear-gradient(#141a33,#2d3157 48%,#6d5476 78%,#b98590);color:#fff3e4;padding:0;min-height:max(660px,100svh);touch-action:pan-y;cursor:crosshair}#lw .nacht svg,#lw .nacht canvas{position:absolute;inset:0;width:100%;height:100%}#lw .nacht canvas{pointer-events:none}#lw .fen{fill:#39364f;transition:fill .7s}#lw .fen.an{fill:#ffd382}#lw .schein{fill:#ffb84d;opacity:0;transition:opacity .9s}#lw .schein.an{opacity:.26}#lw .schluss{position:relative;padding-block:clamp(48px,8vh,90px) 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}#lw .schluss p{font-size:18px;max-width:34rem;margin:12px 0 20px}#lw .reihe{display:flex;flex-wrap:wrap;gap:10px}#lw .reihe button{color:#fff3e4}#lw .reihe button:hover{background:#fff3e4;color:#1e1818}#lw footer{background:#1e1b2e;color:#e9d8ca;font-size:15px;padding-block:24px max(28px,env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px);padding-right:max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px}#lw footer a{color:#fff3e4}@media(min-width:760px){#lw .wagen{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding:24px 26px}#lw .wagen h3{font-size:36px}#lw .wagen p{font-size:18px}#lw .zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw}#lw .innen{padding:16px}#lw .innen h3{font-size:22px}#lw .kurs{grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;align-items:start}#lw .kurs .knopf{margin-top:10px}#lw .ende{display:block;text-align:right}
+}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lw .wackel{animation:none}#lw .front{transition:none}}
+#lw{margin:0;font-size:16px;line-height:1.55}#lw p,#lw h1,#lw h2,#lw h3{color:inherit}#lw .werb{font-size:13px;color:#6a5450;margin-top:10px}#lw .legal{width:100%;font-size:14px;line-height:1.5;margin-top:8px}#lw .legal h4{font:400 18px "Gloock",Georgia,serif;margin:14px 0 4px;color:#fff3e4}</style><div id="lw"><main class="haus" id="haus">
+  <div class="buehne" id="buehne">
+    <picture><source media="(min-width:860px) and (min-aspect-ratio:13/10)" srcset="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/auto-quer.webp"><img src="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/auto-hoch.webp" alt="Liliya sitzt im Winter mit Laptop und Kaffee im Auto, die Scheiben sind beschlagen"></picture>
+    <canvas id="glas" aria-hidden="true"></canvas>
+  </div>
+  <p class="wisch" id="wisch">Wisch die Scheibe frei</p>
+  <div class="satz">
+    <h1>Bau deine Marke auf und lass dir von KI die Arbeit abnehmen</h1>
+    <p>Ich bin Liliya. Ich zeig dir Schritt für Schritt, wie das mit Claude und deinem KI-Avatar geht. Ich hab bei null angefangen, neben meinem Vollzeitjob.</p>
+    <a class="knopf" href="#geschenke">Geschenk aussuchen</a>
+    <nav class="tags" aria-label="Auf dieser Seite"><a href="#weg">Mein Weg</a><a href="#kugel">Meine KI</a><a href="#ich">Über mich</a><a href="#kurse">Kurse</a></nav>
+  </div>
+  <span class="klein">Bild: KI-generiert</span>
+</main>
+
+<section class="weg" id="weg">
+  <svg class="land" id="berge" viewBox="0 0 1800 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V190L180 70 300 150 460 30 640 180 800 90 960 190 1140 50 1330 170 1480 80 1640 190 1800 110V300Z" fill="#d9bcc8"/><path d="M180 70l46 31-30 8-22 22-34-10zM460 30l62 52-38 2-28 26-30-30-26 8zM1140 50l60 38-36 8-26 24-30-22-28 4zM800 90l44 28-40 8-30-8zM1480 80l42 30-40 4-28-12z" fill="#fff"/></svg>
+  <svg class="land" id="wald" viewBox="0 0 1800 190" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="kopf mitte"><h2>Von der Wechselschicht zur eigenen Marke</h2></div>
+  <div class="zug" id="zug" tabindex="0" aria-label="Mein Weg in vier Bildern">
+    <article class="wagen"><div class="scheibe"><img src="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/g1.webp" alt="Liliya nachts in einer verschneiten Gasse" loading="lazy"></div><div><h3>Nach der Schicht</h3><p>Überall hörte ich, dass ich mir etwas Eigenes aufbauen soll. Wie das neben einem vollen Job gehen soll, hat keiner gesagt.</p></div><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg></article>
+    <article class="wagen"><div class="scheibe"><img src="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/g2.webp" alt="Liliya schaut auf einer Bergterrasse zur Seite" loading="lazy"></div><div><h3>Drei Stunden für ein Video</h3><p>So viel Zeit geht schnell für ein einziges Video drauf. Nach der Arbeit hatte ich sie einfach nicht.</p></div><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg></article>
+    <article class="wagen"><div class="scheibe"><img src="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/g3.webp" alt="Liliya steht mit einem Geschenk am Bahnsteig" loading="lazy"></div><div><h3>Juni 2026, null Ahnung</h3><p>Ich wusste nicht einmal, wie man ChatGPT benutzt. Also habe ich angefangen zu fragen.</p></div><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg></article>
+    <article class="wagen"><div class="scheibe"><img src="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/g4.webp" alt="Liliya schaut vor goldenem Lametta direkt in die Kamera" loading="lazy"></div><div><h3>Heute bin ich sichtbar</h3><p>Mein Avatar spricht, und Claude schneidet meine Videos. Das klappt auch nach einer langen Schicht.</p></div><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg><svg class="rad" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#33191d"/><circle cx="28" cy="28" r="19" fill="#8a6d62"/><g stroke="#33191d" stroke-width="4"><path d="M28 9v38M9 28h38M14.500 14.500l27 27M41.500 14.500l-27 27"/></g><circle cx="28" cy="28" r="6" fill="#f3dfc6"/></svg></article>
+  </div>
+  <div class="gleis" aria-hidden="true"></div>
+  <div class="fahrt"><button id="zurueck">Zurück</button><button id="weiter">Weiterfahren</button></div>
+</section>
+
+<section class="kugelteil" id="kugel"><div class="mitte zwei">
+  <div class="kugel"><div id="kugelkoerper">
+    <button class="rund" id="rund" aria-label="Schneekugel schütteln"><img id="ort" src="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/k1.webp" alt="Liliya mit heißer Schokolade auf dem Markt"><canvas id="kugelschnee"></canvas><span class="sturm" id="sturm"></span><i></i></button>
+    <svg class="sockel" viewBox="0 0 340 92" aria-hidden="true"><path d="M44 8C90 30 250 30 296 8l22 60c-60 26-236 26-296 0z" fill="#4a2028"/><path d="M34 36c70 24 202 24 272 0l5 14c-74 25-208 25-282 0z" fill="#f3dfc6"/><path d="M22 68c60 26 236 26 296 0v8c-60 22-236 22-296 0z" fill="#2f1218"/></svg>
+  </div><button class="gross" id="schuetteln">Kugel schütteln</button></div>
+  <div><h2>Diese Arbeit nimmt mir KI ab</h2><p class="ein">Schüttel die Kugel und schau, wo mein Avatar als Nächstes steht. Ich selbst war an keinem dieser Orte.</p>
+    <dl><div><dt>Marke</dt><dd>Claude kennt meine Farben, meine Schriften und meinen Ton und hält sich daran.</dd></div>
+    <div><dt>Bilder</dt><dd>Mein Gesicht bleibt gleich, Ort und Kleidung wechseln.</dd></div>
+    <div><dt>Videos</dt><dd>Aus einem Bild wird eine Szene. Den Schnitt übernimmt Claude.</dd></div>
+    <div><dt>Texte</dt><dd>Ich erzähle, Claude sortiert. Was nicht nach mir klingt, fliegt raus.</dd></div>
+    <div><dt>Stimme</dt><dd>Mein Avatar spricht mit meiner eigenen Stimme.</dd></div></dl></div>
+</div></section>
+
+<section class="tuerteil" id="geschenke"><div class="mitte zwei">
+  <div><h2>Such dir ein Türchen aus</h2><p class="ein">Hinter jedem steckt etwas, das du heute noch ausprobieren kannst. Alles gratis.</p></div>
+  <div class="tueren">
+    <div class="tuer"><div class="innen" inert><div><h3>Echte Haut</h3><p>Prompts für natürliche KI-Bilder von dir.</p></div><a href="https://liliyaavramova.mytentary.com/p/Rd2uAl" target="_blank" rel="noopener">Gratis holen</a></div><button class="front" aria-expanded="false" aria-label="Türchen 1 öffnen"><b>1</b></button></div>
+    <div class="tuer"><div class="innen" inert><div><h3>Prompt-Baukasten</h3><p>Dein eigener Bildprompt mit wenigen Klicks.</p></div><a href="https://2520-hallo.systeme.io/geschenk" target="_blank" rel="noopener">Gratis holen</a></div><button class="front" aria-expanded="false" aria-label="Türchen 2 öffnen"><b>2</b></button></div>
+    <div class="tuer"><div class="innen" inert><div><h3>Dein erster Beitrag mit Claude</h3><p>Claude stellt dir drei Fragen und schreibt daraus deinen ersten Instagram-Post.</p></div><a href="https://liliyaavramova.mytentary.com/p/start-beitrag" target="_blank" rel="noopener">Gratis holen</a></div><button class="front" aria-expanded="false" aria-label="Türchen 3 öffnen"><b>3</b></button></div>
+    <div class="tuer"><div class="innen" inert><div><h3>Podcasts ohne Kamera</h3><p>Vier Schritte und fünf Prompts.</p></div><a href="https://liliyaavramova.mytentary.com/p/5PLnqL" target="_blank" rel="noopener">Gratis holen</a></div><button class="front" aria-expanded="false" aria-label="Türchen 4 öffnen"><b>4</b></button></div>
+    <div class="tuer"><div class="innen" inert><div><h3>Schrift hinter dir</h3><p>Ein Claude-Prompt für diesen Texteffekt.</p></div><a href="https://liliyaavramova.mytentary.com/p/j6nMeF" target="_blank" rel="noopener">Gratis holen</a></div><button class="front" aria-expanded="false" aria-label="Türchen 5 öffnen"><b>5</b></button></div>
+  </div>
+</div></section>
+
+<section class="ichteil" id="ich"><div class="mitte zwei">
+  <img src="https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/ich-kueche.webp" alt="Liliya steht in der Küche und hält ihren Kater Balu im Arm, draußen liegt Schnee" loading="lazy">
+  <div><h2>Und wer steckt dahinter?</h2><p class="ein">Ich bin Liliya. Ich bin verheiratet, habe einen Sohn und zwei Katzen, Luna und Balu. Ich arbeite Vollzeit, und daneben baue ich meine Marke auf.</p><p class="ein">Auf Instagram zeige ich dir, wie du mit Claude und einem KI-Avatar deine eigene Marke aufbaust und wo KI dir Arbeit abnimmt. Dort geht es auch um Selbstwert und Grenzen. Das Gesicht zeigt mein Avatar, die Gedanken sind meine.</p>
+  <p class="ein"><a class="knopf" href="https://www.instagram.com/liliyaavramova.ki/" target="_blank" rel="noopener">Mein Instagram ansehen</a></p></div>
+</div></section>
+
+<section class="kursteil" id="kurse"><div class="mitte">
+  <h2>Wenn du tiefer einsteigen willst</h2><p class="ein">Mit diesen Kursen arbeite ich selbst. Zu jedem gibt es ein Geschenk von mir, damit du vorher schon etwas in der Hand hast.</p><p class="werb">Werbung: Die Kurse sind von anderen Anbieterinnen. Kaufst du über meinen Link, bekomme ich eine Provision.</p>
+  <div class="kurse">
+      <article class="kurs"><div><h3>ARI 3.0</h3><p class="von">Kurs von Kristina Platz</p></div><div><p>Realistische KI-Avatare, die nach dir aussehen, dazu Sichtbarkeit und Reichweite auf Instagram.</p><p class="gabe">Mein Geschenk dazu: <a href="https://liliyaavramova.mytentary.com/p/Rd2uAl" target="_blank" rel="noopener">Prompt-Paket Echte Haut</a></p></div><div class="ende"><div class="preis">199 €</div><a class="knopf" href="https://www.kristinaplatz.de/html-page-1794566904?aref=102908" target="_blank" rel="noopener sponsored">Ansehen</a></div></article>
+      <article class="kurs"><div><h3>SAIP 2.0</h3><p class="von">Kurs von Zoé</p></div><div><p>Fertige Prompts für Bilder und Videos, Ideen für Szenen und Bildstile. Meine Adventskalender-Bilder erstelle ich mit SAIP.</p><p class="gabe">Mein Geschenk dazu: <button class="auf" data-d="d1">Eine Szene, fünf Bildstile</button></p></div><div class="ende"><div class="preis">249 €</div><a class="knopf" href="https://zoekicontentcreator.mytentary.com/saip2-0?aref=102908" target="_blank" rel="noopener sponsored">Ansehen</a></div></article>
+      <article class="kurs"><div><h3>TAVA</h3><p class="von">Kurs von Johanna Mund</p></div><div><p>Markenkern, Farben, Bildsprache und Feed aufeinander abstimmen. Durch Johannas Tipp zur Haut sieht mein Gesicht auf meinen KI-Bildern natürlicher aus.</p><p class="gabe">Mein Geschenk dazu: <button class="auf" data-d="d2">Deine Marke in fünf Fragen</button></p></div><div class="ende"><div class="preis">169 €</div><a class="knopf" href="https://livcherry.mytentary.com/tava-home?aref=102908" target="_blank" rel="noopener sponsored">Ansehen</a></div></article>
+      <article class="kurs"><div><h3>VELIRA</h3><p class="von">Kurs von DEINEBLUETEZEIT</p></div><div><p>Apps für Kurzfilme und Bildfolgen, dazu über 800 Prompts. Damit habe ich meinen Winter-Kurzfilm vorbereitet.</p><p class="gabe">Mein Geschenk dazu: <button class="auf" data-d="d3">Dein Kurzfilm in fünf Bildern</button></p></div><div class="ende"><div class="preis">99 €</div><a class="knopf" href="https://deinebluetezeit.mytentary.com/velira?aref=102908" target="_blank" rel="noopener sponsored">Ansehen</a></div></article>
+      <article class="kurs"><div><h3>Pin Twin</h3><p class="von">App-Paket von Kristina Platz</p></div><div><p>Dein Avatar im Look eines Pinterest-Bildes, mit Reel Twin für Videos.</p><p class="gabe">Mein Geschenk dazu: <button class="auf" data-d="d4">Vom Lieblingsbild zum Bildprompt</button></p></div><div class="ende"><div class="preis">99 €</div><a class="knopf" href="https://www.kristinaplatz.de/html-page-1790840458?aref=102908" target="_blank" rel="noopener sponsored">Ansehen</a></div></article>
+      <article class="kurs"><div><h3>The Real Life</h3><p class="von">App von Kristina Platz</p></div><div><p>Alltagsmomente mit deinem Avatar, vom Foto zur ganzen Bildserie.</p><p class="gabe">Mein Geschenk dazu: <button class="auf" data-d="d5">Zwölf Alltagsmomente für deinen Avatar</button></p></div><div class="ende"><div class="preis">88 €</div><a class="knopf" href="https://www.kristinaplatz.de/html-page-1794932712?aref=102908" target="_blank" rel="noopener sponsored">Ansehen</a></div></article>
+  </div>
+</div></section>
+
+<section class="fragteil"><div class="mitte"><h2>Was du dich vielleicht fragst</h2><div style="margin-top:24px"><details open><summary>Brauche ich Vorkenntnisse?</summary><p>Nein. Als ich im Juni 2026 angefangen habe, wusste ich selbst nichts über KI. Du kannst mit einem einfachen Bild beginnen.</p></details><details><summary>Muss ich mein Gesicht zeigen?</summary><p>Du musst nicht selbst vor der Kamera stehen. Wenn dein Avatar wie du aussehen soll, brauchst du allerdings eigene Fotos als Vorlage.</p></details><details><summary>Warum sehen meine KI-Bilder künstlich aus?</summary><p>Oft liegt es an den Referenzbildern und der Beschreibung im Prompt. Gerade bei der Haut können kleine Änderungen einen großen Unterschied machen.</p></details><details><summary>Schaffe ich das neben meinem Vollzeitjob?</summary><p>Du musst nicht alles an einem Tag umsetzen. Ich arbeite selbst Vollzeit im Schichtdienst und baue mir Schritt für Schritt etwas Eigenes auf.</p></details><details><summary>Kann ich damit Geld verdienen?</summary><p>KI kann dir helfen, Inhalte zu erstellen und dir etwas Eigenes aufzubauen. Ob daraus Einnahmen entstehen, hängt davon ab, was du daraus machst und welchen Nutzen du anderen Menschen bietest.</p></details></div></div></section>
+
+<section class="nacht" id="nacht"><svg id="dorf" aria-hidden="true"></svg><canvas id="funken" aria-hidden="true"></canvas>
+  <div class="schluss"><h2>Mach dein Licht an</h2><p id="lichttext">In jedem dieser Häuser sitzt abends eine Frau, die etwas Eigenes will. Fahr mit dem Finger über die Fenster.</p>
+  <div class="reihe"><a class="knopf" href="#geschenke">Geschenk aussuchen</a><button id="anzuenden">Alle Lichter an</button></div></div>
+</section>
+<footer><span>Liliya Avramova</span><a href="mailto:hallo@liliyaavramova.com">hallo@liliyaavramova.com</a><span>Alle Bilder sind KI-generiert. Links zu Kursen sind Werbung.</span><a href="#impressum">Impressum &amp; Datenschutz</a><div class="legal" id="impressum"><h4>Impressum</h4><p>Liliya Avramova<br>[ADRESSE FEHLT NOCH]<br>Schweiz<br>E-Mail: <a href="mailto:hallo@liliyaavramova.com">hallo@liliyaavramova.com</a></p><h4>Datenschutz</h4><p>Diese Seite läuft über systeme.io. Wenn du dich für ein Geschenk einträgst, geschieht das auf systeme.io oder Tentary, dort gilt deren Datenschutzerklärung. Für Fragen zu deinen Daten schreib mir an hallo@liliyaavramova.com.</p></div></footer>
+<dialog id="d1" aria-labelledby="t1"><h2 id="t1">Eine Szene, fünf Bildstile</h2><p>Lade ein Foto von dir in ChatGPT oder Gemini hoch und füge diesen Prompt dazu ein. So siehst du, welcher Stil zu dir passt.</p><pre tabindex="0">Nimm die Frau aus meinem Foto und behalte ihr Gesicht genau so, wie es ist.
+Die Szene: Sie sitzt morgens am Küchentisch und hält eine Tasse in der Hand.
+Erstelle diese Szene nacheinander in fünf Stilen, je ein eigenes Bild im Hochformat:
+1. Schnappschuss mit dem Handy, natürliches Fensterlicht
+2. Magazin-Porträt mit weichem Studiolicht
+3. Filmszene am Abend, warme Lampe, leichtes Filmkorn
+4. Schwarz-Weiß-Foto mit starkem Schatten
+5. Sommerlich hell, Farben wie auf einem alten Urlaubsfoto
+Warte nach jedem Bild, bis ich Weiter schreibe.</pre><div class="reihe"><button class="kopier">Text kopieren</button><button class="zu">Schließen</button></div></dialog>
+<dialog id="d2" aria-labelledby="t2"><h2 id="t2">Deine Marke in fünf Fragen</h2><p>Füge den Prompt in Claude ein und beantworte die Fragen. Am Ende hast du Farben, Schrift und Ton auf einer Seite.</p><pre tabindex="0">Du hilfst mir, meinen eigenen Stil für Instagram zu finden. Stell mir diese fünf Fragen einzeln und warte jedes Mal auf meine Antwort:
+1. Worüber könnte ich eine Stunde lang sprechen?
+2. Wer soll sich in meinen Beiträgen wiedererkennen?
+3. Wie soll sich mein Profil anfühlen, in drei Wörtern?
+4. Welche Farben und Orte mag ich wirklich?
+5. Welche Sätze sage ich oft?
+Schreib mir danach eine Seite mit vier Farben samt Farbcode, zwei passenden Schriften, meinem Ton in drei Regeln und drei Beispielsätzen. Erfinde nichts über mich dazu.</pre><div class="reihe"><button class="kopier">Text kopieren</button><button class="zu">Schließen</button></div></dialog>
+<dialog id="d3" aria-labelledby="t3"><h2 id="t3">Dein Kurzfilm in fünf Bildern</h2><p>Erzähl Claude einen kleinen Moment aus deinem Tag. Du bekommst fünf Einstellungen, die du als Bilder oder Clips umsetzen kannst.</p><pre tabindex="0">Ich erzähle dir gleich einen kleinen Moment aus meinem Alltag. Mach daraus einen Kurzfilm von etwa 15 Sekunden mit genau fünf Einstellungen.
+Schreib zu jeder Einstellung: was man sieht, wie nah die Kamera ist, was sich bewegt, welches Licht da ist und was man hört.
+Bild 1 macht neugierig, in Bild 4 kippt etwas, Bild 5 endet mit einem Gefühl.
+Bleib bei dem, was ich erzähle. Schreib mir am Ende zu jeder Einstellung einen Bildprompt auf Englisch im Hochformat.
+Frag mich jetzt nach meinem Moment.</pre><div class="reihe"><button class="kopier">Text kopieren</button><button class="zu">Schließen</button></div></dialog>
+<dialog id="d4" aria-labelledby="t4"><h2 id="t4">Vom Lieblingsbild zum Bildprompt</h2><p>Lade ein Bild hoch, dessen Stimmung dir gefällt, und füge diesen Prompt dazu ein. Danach kannst du dieselbe Stimmung mit deinem Avatar bauen.</p><pre tabindex="0">Schau dir das Bild genau an und beschreib mir seine Stimmung als Bildprompt auf Englisch. Geh der Reihe nach vor:
+Ausschnitt und Höhe der Kamera, Haltung und Blick, Kleidung mit Stoff und Farbe, Ort und Gegenstände, Licht und Tageszeit, Farben.
+Beschreib das Gesicht nicht, dafür nehme ich meine eigenen Fotos. Lass Logos und Schriftzüge weg.
+Erklär mir danach in zwei Sätzen auf Deutsch, was dieses Bild so besonders macht.</pre><div class="reihe"><button class="kopier">Text kopieren</button><button class="zu">Schließen</button></div></dialog>
+<dialog id="d5" aria-labelledby="t5"><h2 id="t5">Zwölf Alltagsmomente für deinen Avatar</h2><p>Wenn dir nichts einfällt, nimm einen davon. Die besten Bilder zeigen einen ganz normalen Moment.</p><pre tabindex="0">1. Der erste Schluck Kaffee, noch im Morgenmantel
+2. Haare hochstecken vor dem Badezimmerspiegel
+3. Schuhe anziehen im Flur, die Tasche steht schon da
+4. Warten auf den Bus, Kopfhörer im Ohr
+5. Einkaufstüten auf dem Küchenboden
+6. Kochen und dabei probieren, ob es schon schmeckt
+7. Lesen auf dem Sofa, die Decke bis zum Kinn
+8. Am offenen Fenster stehen, weil es geregnet hat
+9. Blumen in eine Vase stellen
+10. Ein Lachen am Telefon
+11. Das Handy weglegen und das Licht ausmachen
+12. Nach der Arbeit im Auto noch kurz sitzen bleiben</pre><div class="reihe"><button class="kopier">Text kopieren</button><button class="zu">Schließen</button></div></dialog>
+
+</div><script>
+{
+const $=id=>document.getElementById(id);
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let s=7;const zufall=()=>(s=s*16807%2147483647)/2147483647;
+// Was durch die Luft fliegt, haengt an der Jahreszeit
+const ART='schnee';
+function teil(c,x,y,r,p){
+  if(ART=='schnee'){c.beginPath();c.arc(x,y,r,0,7);c.fill();return;}
+  c.save();c.translate(x,y);c.rotate(p);c.fillStyle=ART=='blueten'?(p%2<1?'#f6c3cf':'#fff0f2'):['#b5462f','#d98a3a','#8e1b2b'][Math.floor(p*9)%3];
+  c.beginPath();c.ellipse(0,0,r*1.9,r*(.6+.4*Math.abs(Math.cos(p*2))),0,0,7);c.fill();c.restore();
+}
+// Der Anfang: beschlagene Scheibe, Name mit dem Finger geschrieben, draussen faellt Schnee
+const haus=$('haus'),buehne=$('buehne'),GLAS={"hoch": {"b": 1000, "h": 1778, "x": 0.5, "y": 0, "name": [236, 365, 410], "f": [[[0, 257], [100, 228], [250, 208], [400, 200], [600, 210], [628, 226], [628, 270], [612, 298], [565, 335], [522, 385], [500, 440], [492, 520], [462, 590], [444, 650], [455, 710], [440, 765], [200, 782], [0, 797]]]}, "quer": {"b": 1600, "h": 900, "x": 0.3, "y": 0.4, "name": [290, 185, 440], "f": [[[0, 0], [775, 0], [775, 50], [738, 100], [540, 235], [300, 400], [230, 430], [0, 455]], [[540, 355], [700, 250], [840, 155], [940, 120], [1100, 105], [1230, 108], [1236, 152], [1195, 172], [1165, 215], [1148, 290], [1130, 370], [1115, 405], [700, 440], [540, 445]]]}},quer=matchMedia('(min-width:860px) and (min-aspect-ratio:13/10)');
+const neu=()=>{const l=document.createElement('canvas');return{l,c:l.getContext('2d')};},bild={l:$('glas'),c:$('glas').getContext('2d')},dunst=neu(),weg=neu(),name=neu(),blatt=neu();
+let W=0,H=0,D=1,zeit=0,schrieb=0,ruhe=0,los=0,gewischt=false,vor=null,G,k=1,ox=0,oy=0,form;
+const flug=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,p:Math.random()*6}));
+function schreiben(){const c=name.c,[x,y,b]=G.name;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.save();c.translate(ox+x*k,oy+y*k);c.rotate(-.05);
+  c.font='100px "Pinyon Script",cursive';const g=100*b*k/c.measureText('Liliya').width;c.font=g+'px "Pinyon Script",cursive';c.textAlign='center';c.lineJoin='round';c.fillStyle=c.strokeStyle='#10203a';
+  const halb=b*k*.6;c.beginPath();c.rect(-halb,-g*1.2,halb*2*Math.min(1,schrieb),g*2.4);c.clip();c.lineWidth=Math.max(2,g*.03);c.fillText('Liliya',0,g*.25);c.strokeText('Liliya',0,g*.25);c.restore();
+}
+function messen(){D=Math.min(devicePixelRatio||1,1.5);W=buehne.clientWidth;H=buehne.clientHeight;if(!W)return;G=GLAS[quer.matches?'quer':'hoch'];
+  for(const g of[bild,dunst,weg,name,blatt]){g.l.width=W*D;g.l.height=H*D;g.c.setTransform(D,0,0,D,0,0);}
+  k=Math.max(W/G.b,H/G.h);ox=(W-G.b*k)*G.x;oy=(H-G.h*k)*G.y;form=new Path2D();for(const f of G.f){f.forEach((p,i)=>form[i?'lineTo':'moveTo'](ox+p[0]*k,oy+p[1]*k));form.closePath();}
+  const c=dunst.c,v=c.createLinearGradient(0,0,0,H*.5);v.addColorStop(0,'rgba(214,224,234,.72)');v.addColorStop(1,'rgba(226,232,238,.6)');c.save();c.clip(form);c.fillStyle=v;c.fillRect(0,0,W,H);
+  for(let i=0;i<260;i++){c.fillStyle=i%2?'rgba(255,255,255,.07)':'rgba(120,140,165,.06)';c.beginPath();c.arc(zufall()*W,zufall()*H,6+zufall()*34,0,7);c.fill();}c.restore();
+  if(ruhig){schrieb=1;}schreiben();eis(0);}
+new ResizeObserver(messen).observe(buehne);document.fonts.load('80px "Pinyon Script"').then(()=>{if(W){schreiben();eis(0);}});
+function wischen(a,b){const c=weg.c,g=Math.max(26,W*(quer.matches?.028:.085));c.lineCap='round';for(const[w,o]of[[1,.35],[.72,.6],[.5,1]]){c.strokeStyle='rgba(0,0,0,'+o+')';c.lineWidth=g*w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();}}
+buehne.addEventListener('pointermove',e=>{const q=buehne.getBoundingClientRect(),n=[e.clientX-q.left,e.clientY-q.top];if(vor&&Math.hypot(n[0]-vor[0],n[1]-vor[1])<220){wischen(vor,n);if(!gewischt&&bild.c.isPointInPath(form,n[0]*D,n[1]*D)){gewischt=true;$('wisch').style.opacity=0;}if(ruhig)eis(0);}vor=n;});
+buehne.addEventListener('pointerdown',e=>{const q=buehne.getBoundingClientRect();vor=[e.clientX-q.left,e.clientY-q.top];wischen(vor,vor);if(ruhig)eis(0);});
+for(const n of['pointerleave','pointercancel'])buehne.addEventListener(n,()=>vor=null);
+function eis(dt){
+  if(!W)return;zeit+=dt;
+  if(schrieb<1&&dt){const j=performance.now();los=los||j;schrieb=(j-los)/1900;schreiben();}
+  ruhe+=dt;if(ruhe>.25){ruhe=0;const c=weg.c;c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.035)';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';}
+  const b=blatt.c;b.globalCompositeOperation='source-over';b.clearRect(0,0,W,H);b.drawImage(dunst.l,0,0,W,H);b.globalCompositeOperation='destination-out';b.drawImage(weg.l,0,0,W,H);b.drawImage(name.l,0,0,W,H);
+  const c=bild.c;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.save();c.clip(form);c.fillStyle='rgba(255,255,255,.92)';
+  for(const f of flug){f.y+=dt*(26+f.r*16)/H;f.x-=dt*f.r*.008;if(f.y>1.02){f.y=-.02;f.x=Math.random()*1.1;}teil(c,f.x*W+Math.sin(zeit*.8+f.p)*8,f.y*H*(quer.matches?.55:1),f.r*(quer.matches?1.25:1),f.p+zeit*.5);}
+  c.restore();c.drawImage(blatt.l,0,0,W,H);c.globalAlpha=.3;c.drawImage(name.l,0,0,W,H);c.globalAlpha=1;
+}
+
+// Der Zug: Landschaft und Raeder bewegen sich mit
+const zug=$('zug'),raeder=[...document.querySelectorAll('.rad')];
+{let w='';s=11;for(let i=0;i<70;i++){const x=i*26+zufall()*18,h=70+zufall()*95,b=h*.24,y=190;
+  w+=`<path d="M${x} ${y-h}l${b*.6} ${h*.36}h${-b*.25}l${b*.5} ${h*.3}h${-b*.25}l${b*.5} ${h*.34}h${-b*2.2}l${b*.5} ${-h*.34}h${-b*.25}l${b*.5} ${-h*.3}h${-b*.25}z" fill="${i%3?'#8d7f95':'#a99aae'}"/><path d="M${x} ${y-h}l${b*.42} ${h*.25}l${-b*.42} ${-h*.06}l${-b*.42} ${h*.06}z" fill="#fff"/>`;}
+  $('wald').innerHTML=w;}
+const fahren=()=>{const x=zug.scrollLeft;$('berge').style.transform=`translateX(${-x*.05}px)`;$('wald').style.transform=`translateX(${-x*.2}px)`;for(const q of raeder)q.style.transform=`rotate(${x*1.1}deg)`;};
+zug.addEventListener('scroll',fahren,{passive:true});
+const wagen=[...zug.children];
+const halt=d=>{const m=zug.scrollLeft+zug.clientWidth/2;let k=0,best=1e9;wagen.forEach((w,i)=>{const e=Math.abs(w.offsetLeft+w.offsetWidth/2-m);if(e<best){best=e;k=i;}});
+  const z=wagen[(k+d+wagen.length)%wagen.length];zug.scrollTo({left:z.offsetLeft+z.offsetWidth/2-zug.clientWidth/2,behavior:ruhig?'auto':'smooth'});};
+$('weiter').addEventListener('click',()=>halt(1));$('zurueck').addEventListener('click',()=>halt(-1));
+zug.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();halt(1);}if(e.key=='ArrowLeft'){e.preventDefault();halt(-1);}});
+
+// Die Schneekugel
+const orte=[["k1", "Liliya mit heißer Schokolade auf dem Markt"], ["k2b", "Liliya mit Schlittschuhen im Schneewald"], ["k3", "Liliya trinkt im Zugabteil Tee"], ["k4", "Liliya mit einer Laterne im Winterwald"], ["k5", "Liliya im Schneesturm"], ["k6", "Liliya mit einer Tasse im Bett"]];
+const ks=$('kugelschnee'),kc=ks.getContext('2d');let kw=0,wo=0,unruhe=0,sperre=false,kugelDa=false;
+const korn=Array.from({length:170},()=>{const w=Math.random()*6.28,q=Math.sqrt(Math.random())*.46;return{x:.5+Math.cos(w)*q,y:.5+Math.sin(w)*q,vx:0,vy:0,r:.5+Math.random()*1.5};});
+const geladen=new Set([orte[0][0]]);
+const laden=n=>{if(!geladen.has(n)){geladen.add(n);new Image().src='https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/'+n+'.webp';}};
+const kb=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);kw=ks.width=ks.height=Math.round(ks.clientWidth*d);koernen(0);});kb.observe(ks);
+function koernen(dt){
+  if(!kw)return;kc.clearRect(0,0,kw,kw);kc.fillStyle='#fff';unruhe*=Math.pow(.35,dt);
+  for(const k of korn){
+    k.vx+=((Math.random()-.5)*unruhe*9-k.vx*1.6)*dt;k.vy+=((Math.random()-.5)*unruhe*9+.11-k.vy*1.6)*dt;
+    k.x+=k.vx*dt;k.y+=k.vy*dt;
+    const dx=k.x-.5,dy=k.y-.5,l=Math.hypot(dx,dy);
+    if(l>.485){k.x=.5+dx/l*.485;k.y=.5+dy/l*.485;k.vx*=.2;k.vy*=.2;if(unruhe<.25&&dy>0&&Math.random()<dt*.35){k.x=.2+Math.random()*.6;k.y=.06;}}
+    teil(kc,k.x*kw,k.y*kw,k.r*kw/300,k.r*7);
+  }
+}
+function schuetteln(){
+  if(sperre)return;sperre=true;wo=(wo+1)%orte.length;const[n,alt2]=orte[wo];laden(n);unruhe=2.6;
+  const k=$('kugelkoerper');k.classList.remove('wackel');void k.offsetWidth;k.classList.add('wackel');
+  setTimeout(()=>$('sturm').classList.add('an'),ruhig?0:380);
+  setTimeout(()=>{const im=$('ort');im.onload=im.onerror=()=>{$('sturm').classList.remove('an');im.onload=im.onerror=null;sperre=false;laden(orte[(wo+1)%orte.length][0]);};im.src='https://avramovaliliya-ui.github.io/mein-erstes-projekt/winterreise/'+n+'.webp';im.alt=alt2;},ruhig?100:900);
+}
+$('rund').addEventListener('click',schuetteln);$('schuetteln').addEventListener('click',schuetteln);
+
+// Der Kalender: jede Tuer zeigt ihr Stueck vom Foto
+const kal=document.querySelector('.tueren');
+const kalender=new ResizeObserver(()=>{for(const f of kal.querySelectorAll('.front')){const p=f.parentElement;f.style.backgroundSize=kal.clientWidth+'px '+kal.clientHeight+'px';f.style.backgroundPosition=-p.offsetLeft+'px '+-p.offsetTop+'px';}});kalender.observe(kal);
+for(const f of document.querySelectorAll('.front'))f.addEventListener('click',()=>{const p=f.parentElement,i=p.firstElementChild;p.classList.add('offen');i.inert=false;f.setAttribute('aria-expanded','true');f.tabIndex=-1;i.querySelector('a').focus({preventScroll:true});});
+
+// Geschenke zu den Kursen
+for(const b of document.querySelectorAll('.auf'))b.addEventListener('click',()=>$(b.dataset.d).showModal());
+for(const d of document.querySelectorAll('dialog')){
+  d.querySelector('.zu').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target==d)d.close();});
+  const k=d.querySelector('.kopier'),x=d.querySelector('pre');
+  k.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(x.textContent);k.textContent='Kopiert';}catch{getSelection().selectAllChildren(x);k.textContent='Markiert, jetzt kopieren';}setTimeout(()=>k.textContent='Text kopieren',2400);});
+}
+
+// Das Nachtdorf
+const nacht=$('nacht'),dorf=$('dorf'),funkL=$('funken'),funkC=funkL.getContext('2d');let nachtDa=false,nachtB=0,nachtH=0,nachtD=1,fenster=[],nz=0,nb=0,beruehrt=false;const funken=[];
+function bauen(){
+  const W=nacht.clientWidth,H=nacht.clientHeight;if(!W||(W==nb&&H==nachtH))return;
+  nachtD=Math.min(devicePixelRatio||1,2);nb=nachtB=W;nachtH=H;funkL.width=W*nachtD;funkL.height=H*nachtD;s=23;
+  const an=new Set(fenster.filter(f=>f.an).map(f=>f.i));let h='',i=0;fenster=[];
+  for(let k=0;k<W/9;k++)h+=`<circle cx="${zufall()*W}" cy="${zufall()*H*.6}" r="${.5+zufall()*1.1}" fill="#fff" opacity="${.35+zufall()*.6}"/>`;
+  h+=`<circle cx="${W*.86}" cy="${H*.4}" r="${Math.min(34,W*.06)}" fill="#fff0d2"/><path d="M0 ${H*.7}Q${W*.22} ${H*.55} ${W*.46} ${H*.68}T${W} ${H*.62}V${H}H0z" fill="#544a70"/>`;
+  const haus2=(x,y,b,hh,f)=>{const d=b*.5;h+=`<path d="M${x+b*.72} ${y-hh-d*.95}h${b*.11}v${d*.7}h${-b*.11}z" fill="#2a2237"/><path d="M${x} ${y}V${y-hh}L${x+b/2} ${y-hh-d}L${x+b} ${y-hh}V${y}z" fill="${f}"/><path d="M${x+b/2} ${y-hh}L${x+b/2} ${y-hh-d}L${x+b} ${y-hh}V${y}H${x+b/2}z" fill="#150f22" opacity=".16"/><path d="M${x-b*.07} ${y-hh+5}L${x+b/2} ${y-hh-d-9}L${x+b*1.07} ${y-hh+5}q${-b*.1} 5 ${-b*.17} -4L${x+b/2} ${y-hh-d+7}L${x+b*.1} ${y-hh+1}q${-b*.08} 9 ${-b*.17} 4z" fill="#f4eef2"/>`;
+    const fw=b*.2,fg=fw*1.25;for(const[a,c]of hh>b*.85?[[.18,.14],[.62,.14],[.18,.56],[.62,.56]]:[[.18,.28],[.62,.28]]){const X=x+b*a,Y=y-hh+hh*c,q=an.has(i)?' an':'';
+      h+=`<circle class="schein${q}" data-i="${i}" cx="${X+fw/2}" cy="${Y+fg/2}" r="${fw*1.25}"/><rect class="fen${q}" data-i="${i}" x="${X}" y="${Y}" width="${fw}" height="${fg}" rx="1.5"/><path d="M${X+fw/2} ${Y}v${fg}M${X} ${Y+fg*.45}h${fw}" stroke="#f4eef2" stroke-width="1.6"/>`;fenster.push({i,x:X+fw/2,y:Y+fg/2,an:!!q});i++;}};
+  const tanne=(x,y,g)=>{h+=`<path d="M${x} ${y-g}l${g*.2} ${g*.38}h${-g*.08}l${g*.17} ${g*.32}h${-g*.1}l${g*.16} ${g*.3}h${-g*.7}l${g*.16} ${-g*.3}h${-g*.1}l${g*.17} ${-g*.32}h${-g*.08}z" fill="#2c2c48"/><path d="M${x} ${y-g}l${g*.2} ${g*.38}l${-g*.2} ${-g*.09}l${-g*.2} ${g*.09}z" fill="#f4eef2"/>`;};
+  const farben=['#8e1b2b','#c98c7a','#5d4468','#b4525f','#e0c3a6'],B=Math.max(88,Math.min(128,W/7)),n=Math.max(3,Math.floor(W/(B*1.28))),r1=H*.79,ab=W/n;
+  for(let k=0;k<n;k++){tanne(ab*k+4,r1+4,B*(.95+zufall()*.4));haus2(ab*k+(ab-B*.82)/2,r1+zufall()*8,B*.82,B*(.6+zufall()*.1),farben[(k+2)%5]);}
+  h+=`<path d="M0 ${r1}Q${W*.3} ${r1-16} ${W*.55} ${r1+4}T${W} ${r1-4}V${H}H0z" fill="#cfc6d8"/>`;
+  const m=Math.max(2,n-1),ab2=W/m,r2=H*.94;
+  for(let k=0;k<m;k++){haus2(ab2*k+(ab2-B)/2,r2,B,B*(k%2?.68:.98),farben[k%5]);tanne(ab2*(k+1)-6,r2+6,B*.85);}
+  h+=`<path d="M0 ${r2-2}Q${W*.25} ${r2-14} ${W*.5} ${r2}T${W} ${r2-5}V${H}H0z" fill="#f4eef2"/>`;
+  dorf.setAttribute('viewBox',`0 0 ${W} ${H}`);dorf.innerHTML=h;
+}
+const dorfgroesse=new ResizeObserver(bauen);dorfgroesse.observe(nacht);
+function licht(f){if(f.an)return;f.an=true;for(const q of dorf.querySelectorAll(`[data-i="${f.i}"]`))q.classList.add('an');if(fenster.every(x=>x.an)){$('lichttext').textContent='Jetzt leuchtet das ganze Dorf. Deins kann das nächste Fenster sein, such dir dein Geschenk aus.';$('anzuenden').textContent='Noch einmal';}}
+function spruehen(x,y,zahl){for(let k=0;k<zahl&&funken.length<420;k++){const w=Math.random()*6.28,v=30+Math.random()*130;funken.push({x,y,vx:Math.cos(w)*v,vy:Math.sin(w)*v-25,z:0,d:.35+Math.random()*.75});}}
+function kerze(e){const b=nacht.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;beruehrt=true;if(!ruhig)spruehen(x,y,9);for(const f of fenster)if(Math.hypot(f.x-x,f.y-y)<46)licht(f);}
+nacht.addEventListener('pointermove',kerze);nacht.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))kerze(e);});
+$('anzuenden').addEventListener('click',()=>{
+  if(fenster.every(f=>f.an)){for(const f of fenster)f.an=false;for(const q of dorf.querySelectorAll('.an'))q.classList.remove('an');$('anzuenden').textContent='Alle Lichter an';$('lichttext').textContent='In jedem dieser Häuser sitzt abends eine Frau, die etwas Eigenes will. Fahr mit dem Finger über die Fenster.';return;}
+  beruehrt=true;[...fenster].sort((a,b)=>a.x-b.x).forEach((f,k)=>setTimeout(()=>{licht(f);if(!ruhig)spruehen(f.x,f.y,7);},ruhig?0:k*75));});
+function funkeln(dt){
+  nz+=dt;if(!beruehrt&&fenster.length){const w=nz*1.1,X=nachtB*(.5+Math.sin(w)*.3),Y=nachtH*(.6+Math.sin(w*2)*.05);spruehen(X,Y,3);}
+  funkC.setTransform(nachtD,0,0,nachtD,0,0);funkC.clearRect(0,0,nachtB,nachtH);funkC.lineCap='round';
+  for(let k=funken.length-1;k>=0;k--){const f=funken[k];f.z+=dt;if(f.z>f.d){funken.splice(k,1);continue;}f.vy+=150*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;const q=1-f.z/f.d;funkC.globalAlpha=q;funkC.strokeStyle=q>.6?'#fff8e0':'#ffc04d';funkC.lineWidth=.8+q*1.3;funkC.beginPath();funkC.moveTo(f.x,f.y);funkC.lineTo(f.x-f.vx*.05,f.y-f.vy*.05);funkC.stroke();}
+  funkC.globalAlpha=1;
+}
+
+// Nur zeichnen, was man gerade sieht
+let hausDa=true;
+const sicht=new IntersectionObserver(es=>{for(const e of es){if(e.target==haus)hausDa=e.isIntersecting;else if(e.target==nacht)nachtDa=e.isIntersecting;else{kugelDa=e.isIntersecting;if(kugelDa)laden(orte[(wo+1)%orte.length][0]);}}});
+sicht.observe(haus);sicht.observe($('kugel'));sicht.observe(nacht);
+let alt=performance.now();
+function lauf(t){
+  const dt=Math.min(.05,(t-alt)/1000);alt=t;
+  if(kugelDa&&!ruhig)koernen(dt);if(nachtDa&&!ruhig)funkeln(dt);if(hausDa&&!ruhig)eis(dt);
+  requestAnimationFrame(lauf);
+}
+requestAnimationFrame(lauf);
+}
+</script>
