@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring aus deinem Profilbild</title>
+<meta name="claude:search" content="Anleitung auf Deutsch für ein KI-Video, in dem eine Frau aus ihrem Profilbild springt. Man baut auf der Seite die eigene Profil-Wand als Bild, tippt Tier und Brille an und kopiert drei fertige Prompts für Startbild, Schlussbild und Video. Helle Seite im Stil einer Profilansicht, fürs Handy gemacht.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(inter-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}
+@font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--wand:#eeece8;--hell:#fbfaf8;--tinte:#151311;--grau:#5f5a54;--linie:#d6d1c9;--samt:#141112;--gold:#f0c674}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wand);color:var(--tinte);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,72px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.hell{background:var(--hell)}
+.samt{background:var(--samt);color:#f7f2ea}
+h1{font:700 clamp(48px,11vw,82px)/.95 Caveat,cursive;margin:0 0 14px}
+h2{font-size:clamp(27px,5vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:750}
+h3{font-size:18px;margin:0 0 4px;line-height:1.35}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%;height:auto}
+.kopf{display:grid;gap:26px;align-items:center}
+.film{border-radius:20px;overflow:hidden;background:#222;max-width:340px;margin:0 auto;width:100%}
+.film video{width:100%}
+.klein{font-size:14px;color:var(--grau)}.samt .klein{color:#cfc5b8}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:0;border-radius:12px;background:var(--tinte);color:#fff;font:650 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.knopf.leise{background:#dcd9d4;color:var(--tinte)}
+.knopf.gold{background:var(--gold);color:#1b1408}
+:focus-visible{outline:3px solid #8a5a00;outline-offset:3px}.samt :focus-visible{outline-color:var(--gold)}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+.zwei{display:grid;gap:26px}
+dl{margin:0;display:grid;gap:0}
+dl div{display:grid;grid-template-columns:1fr auto;gap:14px;padding:13px 0;border-top:1px solid var(--linie)}
+dt{font-weight:600}dt span{display:block;font-weight:400;font-size:15px;color:var(--grau)}
+dd{margin:0;font-weight:700;text-align:right}
+.felder{display:grid;gap:12px}
+label,.lbl{font-size:15px;font-weight:600;display:block;margin:0 0 4px}
+input[type=text],textarea{width:100%;font:16px/1.45 Inter,system-ui,sans-serif;padding:11px 12px;border:1px solid #aaa49b;border-radius:10px;background:#fff;color:var(--tinte)}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.datei{position:relative}
+.datei input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.datei:focus-within .knopf{outline:3px solid #8a5a00;outline-offset:3px}
+.wand canvas{width:100%;border-radius:14px;box-shadow:0 12px 34px #0002}
+.wahl button{min-height:46px;padding:9px 16px;border-radius:12px;border:1px solid #aaa49b;background:#fff;font:600 16px Inter,system-ui,sans-serif;color:var(--tinte);cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff;border-color:var(--tinte)}
+ol,ul{padding-left:22px;margin:0 0 16px;max-width:64ch}li{margin-bottom:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:16px;font:14px/1.55 Inter,system-ui,sans-serif;max-height:260px;overflow:auto}
+.prompt{margin:18px 0 8px}
+.prompt .knopf{width:100%;margin-top:10px}
+.schritt{display:grid;gap:24px}
+.bild{max-width:270px;margin:0 auto;width:100%}
+.bild img{border-radius:14px;width:100%}
+.ablauf{list-style:none;padding:0;max-width:none;display:grid;gap:0}
+.ablauf li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--linie);margin:0}
+.ablauf b{font-variant-numeric:tabular-nums}
+.pruef{list-style:none;padding:0;max-width:none;margin:0}
+.pruef label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linie);font-weight:400;font-size:16.5px;margin:0;cursor:pointer}
+.pruef li{margin:0}
+.pruef input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--tinte)}
+.pruef b{display:block}
+#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:12px 20px;border-radius:12px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#info.an{opacity:1}
+#fertig img{width:100%;border-radius:14px;margin:0 0 10px}
+@media(min-width:820px){.kopf{grid-template-columns:1.15fr .85fr}.zwei{grid-template-columns:1fr 1fr;gap:48px}.schritt{grid-template-columns:1.5fr .7fr;gap:52px;align-items:start}.werk{grid-template-columns:1fr .8fr}.bild{margin:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#info{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in kopf">
+<div>
+<h1>Spring aus deinem Profilbild</h1>
+<p>Schön, dass du da bist. Hier baust du das Video aus meinem Reel mit deinem eigenen Gesicht und deinem eigenen Profil. Du brauchst dafür keine Kamera und kein Studio.</p>
+<p>Du machst drei Bilder und daraus ein Video. Alle Prompts sind fertig, du kopierst sie nur.</p>
+<p><a class="knopf" href="#wand">Mit deiner Wand anfangen</a></p>
+<p class="klein">Alle Bilder und das Video auf dieser Seite sind KI-generiert.</p>
+</div>
+<div class="film"><video src="sprung.mp4" poster="poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Das fertige Video: Eine Frau springt aus ihrem Profilbild, zieht 2027 aus dem Knopf Nachricht und malt ein Herz auf die Scheibe"></video></div>
+</div></header>
+
+<section class="band hell"><div class="in zwei">
+<div>
+<h2>Leg dir das bereit</h2>
+<ul>
+<li><b>Ein Foto von vorne.</b> Nur dein Gesicht, Tageslicht, kein Filter.</li>
+<li><b>Ein Foto von der Seite.</b> Gleicher Tag, gleiches Licht. Dadurch sieht das Ergebnis viel eher nach dir aus.</li>
+<li><b>Ein Bild von deinem Outfit.</b> Ein Foto aus deinem Schrank reicht.</li>
+<li><b>Wenn du magst: ein Foto von deinem Tier.</b> Bei mir ist Balu dabei.</li>
+</ul>
+<p class="klein">Nimm nur Fotos von dir selbst oder von Menschen, die Ja gesagt haben.</p>
+</div>
+<div>
+<h2>Das kostet es</h2>
+<dl>
+<div><dt>Drei Bilder<span>Die Wand baust du hier, zwei Bilder macht Gemini, pro Tag begrenzt</span></dt><dd>gratis</dd></div>
+<div><dt>Ein Video<span>MAGI-2 auf Higgsfield, 12 Sekunden, 1080p</span></dt><dd>30 Credits</dd></div>
+<div><dt>Kleinster Plan bei Higgsfield<span>270 Credits im Monat, der Rest verfällt am Monatsende</span></dt><dd>19 $</dd></div>
+</dl>
+<p class="klein">Stand 28. Dezember 2026. Preise ändern sich oft. Schau vor dem Kauf nach, ob MAGI-2 in deinem Plan enthalten ist. Vor jedem Start zeigt dir Higgsfield die Credits an.</p>
+</div>
+</div></section>
+
+<section class="band" id="wand"><div class="in">
+<h2>Schritt 1: Bau deine Profil-Wand</h2>
+<p>Das ist der Schritt, der bei mir den Unterschied gemacht hat. Wenn du Gemini dein Profil einfach beschreibst, erfindet es Buchstaben. Darum gibst du ihm deine Wand als fertiges Bild. Trag hier deine Daten ein, das Bild baut sich von selbst.</p>
+<div class="zwei werk">
+<form class="felder" id="form" autocomplete="off">
+<div><label for="nutzer">Dein Instagram-Name</label><input type="text" id="nutzer" maxlength="30"></div>
+<div><label for="name">Dein Name, wie er im Profil steht</label><input type="text" id="name" maxlength="40"></div>
+<div class="drei">
+<div><label for="n1">Beiträge</label><input type="text" id="n1" maxlength="7"></div>
+<div><label for="n2">Follower</label><input type="text" id="n2" maxlength="7"></div>
+<div><label for="n3">Gefolgt</label><input type="text" id="n3" maxlength="7"></div>
+</div>
+<div><label for="kat">Kategorie</label><input type="text" id="kat" maxlength="44"></div>
+<div><label for="bio">Bio, höchstens 4 Zeilen</label><textarea id="bio" rows="4" maxlength="220"></textarea></div>
+<div><label for="link">Link</label><input type="text" id="link" maxlength="48"></div>
+<div><label for="hl">Namen deiner Highlights, mit Komma getrennt</label><input type="text" id="hl" maxlength="80"></div>
+<div class="reihe">
+<span class="datei"><span class="knopf leise">5 Highlight-Bilder wählen</span><input type="file" id="fh" accept="image/*" multiple aria-label="Bis zu 5 Highlight-Bilder wählen"></span>
+<span class="datei"><span class="knopf leise">3 Beitrags-Bilder wählen</span><input type="file" id="fp" accept="image/*" multiple aria-label="Bis zu 3 Beitrags-Bilder wählen"></span>
+</div>
+<p class="klein">Mach dafür Screenshots aus deinem Profil. Deine Bilder bleiben auf deinem Gerät, sie werden nirgendwohin geschickt.</p>
+</form>
+<div class="wand">
+<canvas id="c" width="1080" height="1920" role="img" aria-label="Vorschau deiner Profil-Wand"></canvas>
+<p style="margin-top:14px"><button class="knopf" id="speichern" type="button" style="width:100%">Meine Wand als Bild speichern</button></p>
+<div id="fertig" hidden><p><b>Klappt der Download nicht?</b> Halte dieses Bild gedrückt und tippe auf „Sichern“.</p><img id="fertigbild" alt="Deine fertige Profil-Wand"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band hell"><div class="in">
+<h2>Zwei Fragen, dann passen deine Prompts</h2>
+<div class="zwei">
+<div><p class="lbl" id="l1">Sitzt ein Tier neben dir?</p><div class="reihe wahl" role="group" aria-labelledby="l1" data-k="tier"><button type="button" data-v="">Nein</button><button type="button" data-v="cat">Katze</button><button type="button" data-v="dog">Hund</button></div></div>
+<div><p class="lbl" id="l2">Trägst du eine Brille?</p><div class="reihe wahl" role="group" aria-labelledby="l2" data-k="brille"><button type="button" data-v="">Nein</button><button type="button" data-v="1">Ja</button></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in schritt">
+<div>
+<h2>Schritt 2: Das Startbild</h2>
+<ol>
+<li>Öffne <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> und starte einen neuen Chat.</li>
+<li>Lade die Bilder in dieser Reihenfolge hoch: <b id="folge1"></b></li>
+<li>Füg den Prompt ein und schick ihn ab.</li>
+</ol>
+<div class="prompt"><pre id="p1" tabindex="0"></pre><button class="knopf" type="button" data-kopie="p1">Prompt fürs Startbild kopieren</button></div>
+<p><b>Auf Deutsch:</b> Deine Wand bleibt genau so, wie sie ist. Du sitzt im runden Loch, hältst links eine Wunderkerze und lächelst mit geschlossenem Mund. Dein Gesicht und dein Outfit kommen aus deinen Fotos.</p>
+<p><b>Bist es nicht du?</b> Dann starte einen neuen Chat mit denselben Bildern. Im alten Chat zu verbessern macht das Gesicht oft glatter.</p>
+</div>
+<div class="bild"><img src="bild2.jpg" alt="Mein Startbild: Ich sitze im schwarzen Samtkleid im Kreis, neben mir Balu" width="540" height="960"></div>
+</div></section>
+
+<section class="band hell"><div class="in schritt">
+<div>
+<h2>Schritt 3: Das Schlussbild</h2>
+<p>Das Video braucht ein Ziel. Ohne Schlussbild muss die KI raten, wie du ganz nah aussiehst, und genau dort sieht man jeden Fehler.</p>
+<ol>
+<li>Starte wieder einen neuen Chat in Gemini.</li>
+<li>Lade hoch: <b>Gesicht von vorne, Gesicht von der Seite, dein Startbild, dein Outfit.</b></li>
+<li>Füg den Prompt ein.</li>
+</ol>
+<div class="prompt"><pre id="p2" tabindex="0"></pre><button class="knopf" type="button" data-kopie="p2">Prompt fürs Schlussbild kopieren</button></div>
+<p><b>Auf Deutsch:</b> Du stehst ganz nah hinter einer Scheibe. Vor deiner Brust ist ein Hauch Nebel mit einem gemalten Herz. Hinter dir leuchtet goldenes Feuerwerk.</p>
+<p><b>Gemini sagt Nein?</b> Das ist mir beim Testen auch passiert. Starte einen neuen Chat und schick alles noch einmal. Nimm Fotos, auf denen nur du zu sehen bist.</p>
+</div>
+<div class="bild"><img src="bild3.jpg" alt="Mein Schlussbild: ganz nah, mit gemaltem Herz auf der Scheibe und Feuerwerk" width="540" height="960"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schritt 4: Das Video</h2>
+<div class="zwei">
+<div>
+<ol>
+<li>Öffne <a href="https://higgsfield.ai" target="_blank" rel="noopener">Higgsfield</a>, geh auf Video und wähle <b>MAGI-2</b>.</li>
+<li>Setz dein Startbild als erstes Bild ein und dein Schlussbild als letztes.</li>
+<li>Stell ein: <b>12 Sekunden, 9:16, 1080p, Ton an.</b></li>
+<li>Füg den Prompt ein. Schau auf die Credits. Dann erst starten.</li>
+</ol>
+<div class="prompt"><pre id="p3" tabindex="0"></pre><button class="knopf" type="button" data-kopie="p3">Prompt fürs Video kopieren</button></div>
+</div>
+<div>
+<h3>Das passiert im Video</h3>
+<ul class="ablauf" id="ablauf"></ul>
+<p class="klein">Silvester ist vorbei? Dann tausch „2027“ im Prompt gegen dein eigenes kurzes Wort. Das habe ich selbst noch nicht getestet.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band hell"><div class="in">
+<h2>Schau genau hin, bevor du postest</h2>
+<p>Mein Video war beim ersten Versuch fast fertig. Aber eben nur fast. Diese Fehler sieht man erst, wenn man das Video Bild für Bild anhält. Hak ab, was bei dir stimmt.</p>
+<ul class="pruef" id="pruef"></ul>
+</div></section>
+
+<section class="band samt"><div class="in zwei">
+<div>
+<h2>Und wenn dein Avatar auch sprechen soll?</h2>
+<p>Dann schau dir The Talking Head Secrets an, den KI-Kurs von Laura Caruso. Darin lernst du, wie du deinen eigenen KI-Avatar machst, wie er natürlich spricht und wie du gute Skripte schreibst. Ich habe den Kurs selbst.</p>
+<p><a class="knopf gold" href="https://www.laura-caruso.de/p/6e7LZY?aref=102908" target="_blank" rel="noopener sponsored">Den Kurs anschauen, 187 €</a></p>
+<p class="klein">Werbung · Affiliate-Link: Kaufst du darüber, bekomme ich eine Provision. Für dich bleibt der Preis gleich.</p>
+</div>
+<div>
+<h2>Zeig mir deinen Sprung</h2>
+<p>Hängst du irgendwo fest? Schreib mir auf Instagram. Und wenn dein Video fertig ist, markier mich. Ich will sehen, wie du springst.</p>
+<p><a href="https://www.instagram.com/liliyaavramova.ki" target="_blank" rel="noopener">@liliyaavramova.ki</a><br><a href="https://www.liliyaavramova.com" target="_blank" rel="noopener">liliyaavramova.com</a></p>
+</div>
+</div></section>
+<div id="info" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const START={nutzer:'dein.name',name:'Dein Name | Dein Thema',n1:'48',n2:'1.250',n3:'310',kat:'Digital Creator',bio:'Hier steht, wem du hilfst.\nHier steht, wie du hilfst.\nHier steht, was als Nächstes kommt.',link:'www.deine-seite.com',hl:'Start,Über mich,Tipps,Alltag,Fragen'};
+const FELDER=Object.keys(START);
+let stand={};try{stand=JSON.parse(localStorage.getItem('sprung')||'{}')}catch(e){}
+const wahl={tier:stand.tier??'cat',brille:stand.brille??''};
+FELDER.forEach(f=>$(f).value=typeof stand[f]==='string'?stand[f]:START[f]);
+const merken=()=>{try{const o={...wahl,haken:[...document.querySelectorAll('#pruef input')].map(x=>x.checked)};FELDER.forEach(f=>o[f]=$(f).value);localStorage.setItem('sprung',JSON.stringify(o))}catch(e){}};
+const melde=t=>{const i=$('info');i.textContent=t;i.classList.add('an');clearTimeout(melde.t);melde.t=setTimeout(()=>i.classList.remove('an'),2200)};
+
+/* Profil-Wand */
+const cv=$('c'),x=cv.getContext('2d'),bilder={h:[],p:[]};
+const TOENE=['#cdbba6','#a98f7a','#d8cabb','#8d7768','#bfa892'];
+const F='Inter, system-ui, sans-serif';
+const text=(t,px,py,gr,dick,farbe,max,mitte)=>{x.fillStyle=farbe;x.textAlign=mitte?'center':'left';let g=gr;do{x.font=`${dick} ${g}px ${F}`;g-=1}while(max&&x.measureText(t).width>max&&g>14);x.fillText(t,px,py)};
+const passend=(b,l,o,w,h)=>{const s=Math.max(w/b.width,h/b.height),bw=w/s,bh=h/s;x.drawImage(b,(b.width-bw)/2,(b.height-bh)/3,bw,bh,l,o,w,h)};
+const kreis=(cx,cy,r)=>{x.beginPath();x.arc(cx,cy,r,0,7)};
+function malen(){
+ const v=f=>$(f).value.trim(),D='#151515';
+ x.textBaseline='alphabetic';
+ let g=x.createLinearGradient(0,0,1080,1680);g.addColorStop(0,'#e6e4e0');g.addColorStop(.5,'#f3f2ef');g.addColorStop(1,'#e8e6e2');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.strokeStyle=D;x.lineWidth=7;x.lineJoin='miter';x.beginPath();x.moveTo(56,99);x.lineTo(38,117);x.lineTo(56,135);x.stroke();
+ text(v('nutzer'),96,132,44,700,D,900);
+ kreis(268,418,234);x.fillStyle='#fff';x.shadowColor='#0004';x.shadowBlur=14;x.fill();x.shadowBlur=0;
+ g=x.createRadialGradient(268,480,20,268,418,226);g.addColorStop(0,'#5d5753');g.addColorStop(1,'#37332f');kreis(268,418,224);x.fillStyle=g;x.fill();
+ text(v('name'),548,330,31,700,D,500);
+ [['n1','Beiträge',548],['n2','Follower',716],['n3','Gefolgt',905]].forEach(([f,l,px])=>{text(v(f),px,416,40,700,D,150);text(l,px,457,27,400,'#222',150)});
+ text(v('kat'),36,719,31,400,'#77736e',1000);
+ $('bio').value.split('\n').slice(0,4).forEach((z,i)=>text(z.trim(),36,768+i*49,31,400,D,1008));
+ text(v('link'),36,964,31,600,'#1f3a78',1000);
+ x.fillStyle='#d9d8d6';[[36,'Gefolgt'],[548,'Nachricht']].forEach(([px,t])=>{x.fillStyle='#d9d8d6';x.beginPath();x.roundRect(px,1000,496,74,16);x.fill();text(t,px+248,1048,31,700,D,440,1)});
+ const namen=v('hl').split(',').map(s=>s.trim());
+ [124,340,557,774,990].forEach((cx,i)=>{kreis(cx,1186,89);x.fillStyle='#fff';x.fill();x.strokeStyle='#c4c0ba';x.lineWidth=4;x.stroke();x.save();kreis(cx,1186,79);x.clip();if(bilder.h[i])passend(bilder.h[i],cx-79,1107,158,158);else{x.fillStyle=TOENE[i];x.fillRect(cx-79,1107,158,158)}x.restore();text(namen[i]||'',cx,1316,27,400,D,i==4?170:200,1)});
+ x.fillStyle=D;for(let a=0;a<3;a++)for(let b=0;b<3;b++)x.fillRect(130+a*16,1358+b*16,13,13);
+ x.strokeStyle=D;x.lineWidth=5;x.beginPath();x.roundRect(386,1358,46,46,10);x.stroke();x.beginPath();x.moveTo(402,1370);x.lineTo(421,1381);x.lineTo(402,1392);x.closePath();x.fill();
+ x.beginPath();x.moveTo(655,1358);x.lineTo(691,1358);x.lineTo(691,1404);x.lineTo(673,1388);x.lineTo(655,1404);x.closePath();x.stroke();
+ x.beginPath();x.roundRect(905,1358,46,46,10);x.stroke();kreis(928,1375,7);x.stroke();x.beginPath();x.arc(928,1403,15,Math.PI,0);x.stroke();
+ x.fillRect(94,1419,120,5);
+ [0,361,722].forEach((l,i)=>{if(bilder.p[i])passend(bilder.p[i],l,1428,358,252);else{x.fillStyle=TOENE[(i+1)%5];x.fillRect(l,1428,358,252)}});
+ g=x.createLinearGradient(0,1680,0,1920);g.addColorStop(0,'#a5a29d');g.addColorStop(1,'#8b8883');x.fillStyle=g;x.fillRect(0,1680,1080,240);
+}
+const laden=(ziel,n)=>async e=>{const l=[];for(const d of [...e.target.files].slice(0,n)){try{l.push(await createImageBitmap(d))}catch(_){melde('Ein Bild konnte ich nicht öffnen. Nimm einen Screenshot.')}}if(l.length){bilder[ziel]=l;malen()}};
+$('fh').addEventListener('change',laden('h',5));$('fp').addEventListener('change',laden('p',3));
+$('form').addEventListener('input',()=>{malen();merken()});$('form').addEventListener('submit',e=>e.preventDefault());
+$('speichern').addEventListener('click',()=>{malen();cv.toBlob(b=>{const u=URL.createObjectURL(b);$('fertigbild').src=u;$('fertig').hidden=false;const a=document.createElement('a');a.href=u;a.download='meine-profil-wand.png';document.body.append(a);a.click();a.remove();melde('Deine Wand ist fertig')},'image/png')});
+malen();document.fonts.load('700 40px Inter').then(()=>document.fonts.ready).then(malen);
+
+/* Prompts */
+function prompts(){
+ const t=wahl.tier,b=wahl.brille,k=t==='dog'?'dog':'cat';
+ const br=b?', same glasses with clear lenses':', no glasses';
+ $('folge1').textContent='deine Wand, Gesicht von vorne, Gesicht von der Seite, dein Outfit'+(t?', dein Tier.':'.');
+ $('p1').textContent=`Create an image. Photorealistic vertical photo, 9:16, straight-on static camera at chest height, of a real bright room. KEEP EXACTLY from image 1: the whole page printed flat on the white matte wall, every name, number, line of text, emoji, icon, both grey buttons, the five round highlight photos and the row of three photos at the bottom, all at the same position, same size and same spelling, crisp and readable, and the round dark opening at the top left with its thin white rim. Turn the grey strip at the bottom into a real clean grey polished concrete floor. The opening is a real round niche cut deep into the wall, dark inside. It is the only opening. ADD ONLY the woman${t?' and her '+k:''}. The woman from image 2 and image 3 sits on the lower edge of the round opening, facing the camera. Her whole head with all of her hair and her upper body fit inside the circle. Her legs hang straight down in front of the wall, close together, covering as little text as possible. The whole body is visible from head to shoes, the shoes hang above the grey button and do not touch the floor. Exact same face as in image 2 and image 3: same eyes, nose, lips, age, natural skin texture, same hair colour and hairstyle${br}. Soft warm closed-mouth smile, no teeth. Natural body proportions, realistic head size. OUTFIT exactly from image 4, with elegant pointed high heels. No bag. Her right hand, on the left side of the image, holds one burning sparkler with fine golden sparks, away from her face. Her left hand rests relaxed on the edge of the opening. ${t?`THE ${k.toUpperCase()} is exactly the real ${k} from image 5: same fur colour, same markings, same face, same size. It sits clearly visible right beside her on the right side of the circle, at the front edge of the opening, fully inside the circle, looking at the camera. `:''}Soft neutral daylight, soft realistic shadows on the wall. Everything in sharp focus. Shot like a real photo, natural texture. No phone frame, no extra text, no second opening, no other people, ${t?`no second ${k}`:'no animals'}, five fingers on each hand.`;
+ $('p2').textContent=`Create an image. Photorealistic vertical photo, 9:16, the last frame of a New Year video. The woman from image 1 and image 2, the same woman as in the scene of image 3. Same face as in image 1 and image 2: same eyes, nose, lips, age, natural skin texture. Hair${b?', glasses':''}, jewellery and outfit from image 3, the outfit again in image 4. SCENE: extreme close head-and-shoulders view, camera at eye level, very close behind an invisible pane of glass. Her head is centred in the upper half of the frame, a little space above her hair, eyes about one third from the top. She looks straight into the lens with a warm soft smile, lips closed, no teeth visible. Hair, ${b?'glasses, ':''}jewellery and outfit exactly like in image 3${b?'':', no glasses'}. No hands visible. ON THE GLASS: a soft white patch of breath fog lies on the invisible glass in the lower centre of the frame, in front of her chest, below her chin, fading out at the edges. In this fog one simple heart is drawn with a fingertip, one clean continuous line, through the line you see her clothes. The face is completely clear, no fog on the face. BACKGROUND: warm dark golden evening, many big golden fireworks bursting behind and above her, softly blurred, a lit Christmas tree with warm lights softly blurred at the left edge. Warm golden light on her skin, face well lit, natural skin. No text, no numbers, no logo, no frame, no other person, no animal, no sparkler.`;
+ const T=s=>t?s.replaceAll('CAT',k):'';
+ $('p3').textContent=`One continuous 12 second photorealistic shot, locked-off static camera at chest height, no cuts, no zoom, no camera movement. The first frame is the start image, the last frame is the end image. The wall behind is a life-size social media profile page printed on a real white wall. All text, numbers, icons, both grey buttons, the five round highlight photos and the row of three post photos stay completely fixed, unchanged, sharp and readable; people inside those photos never move. The same woman in every moment: same face, same hair${b?', same glasses':''}, same jewellery, same outfit and same shoes as in the start image. Natural, light, playful movements with real weight and physics, fabric and hair move naturally.${T(' The same single CAT stays inside the round opening the whole time and never jumps down.')}
+0-0.5 s: She sits in the round opening, soft closed-mouth smile, the burning sparkler in her hand on the left side of the image${T(', the CAT sits beside her on the right')}.
+0.5-1 s: She pushes off with her free hand, slides out of the opening and hops down, clothes and hair lift for a moment. The sparkler keeps burning in her hand.
+1-1.5 s: She lands softly with both feet on the concrete floor in front of the wall and stands up at full height, a life-size adult. ${t?T('The CAT moves to the centre of the round opening and looks out.'):'The round opening behind her stays empty and dark.'}
+1.5-2.5 s: She turns to the right button labelled "Nachricht", grips its edge with her free hand and pulls it out of the wall towards the camera like a real drawer. The drawer front still shows the same word. A finished row of four shiny gold foil number balloons, already in the correct order 2027, rises as one piece out of the open drawer and floats up on the right side of the image to the height of her head, fully inside the frame. From now on the row always reads exactly 2027, the digits never change shape or order.
+2.5-3.25 s: She looks up at the balloons with delight, mouth gently closed or only slightly open.
+3.25-3.75 s: She raises the hand with the burning sparkler to the upper left rim of the round opening${T(', away from the CAT,')} and touches it. In that instant golden fireworks burst across the wall above her, golden confetti falls, and the room changes from cool daylight to warm golden evening light.${T(' The CAT watches calmly.')}
+3.75-5 s: She lowers the sparkler, turns to the camera and walks straight towards it, relaxed, golden confetti falling around her, fireworks still bursting above. The 2027 balloons stay in place.
+5-5.5 s: She stops very close, head and shoulders fill the frame; behind her the wall sinks into warm golden darkness and only softly blurred golden fireworks and a lit Christmas tree at the left edge remain. The sparkler is gone.
+5.5-6.5 s: She leans in slightly, purses her lips into a small round shape and slowly blows on an invisible pane of glass directly in front of the lens, cheeks slightly rounded. A soft white patch of fog spreads in the lower centre of the frame, below her chin. Her face stays clear. She raises the index finger of the hand on the left side of the image to the glass.
+6.5-9.5 s: With this one index finger she slowly draws one simple heart into the fogged glass in one continuous line: from the top centre around the left half down to the point, then up around the right half and back to the top centre. Her lips stay softly rounded while she draws, near the end they relax into a smile with closed lips. The clear line stays visible.
+9.5-12 s: She lowers her hand out of the frame, smiles warmly with closed lips behind the heart, looks into the camera, winks once with one eye, opens it again and holds the smile.
+Audio: cheerful original instrumental New Year music, soft landing step, drawer sliding, sparkler crackle, fireworks, gentle breath, finger squeaking on glass. No speech, no singing.
+No subtitles, no added text except the 2027 balloons, no logos, no other people, ${t?`no second ${k}`:'no animals'}, no extra limbs or fingers.`;
+ const tier=t?(k==='cat'?'Deine Katze':'Dein Hund'):'';
+ $('ablauf').innerHTML=[['0 bis 1 s','Du sitzt im Kreis und springst herunter.'],['1 bis 1,5 s','Du landest vor der Wand. '+(tier?tier+' übernimmt deinen Platz.':'Der Kreis bleibt leer.')],['1,5 bis 3 s','Du ziehst „Nachricht“ wie eine Schublade auf. 2027 steigt heraus.'],['3 bis 4 s','Die Wunderkerze berührt den Kreis und das Feuerwerk geht los.'],['4 bis 5,5 s','Du läufst nach vorne, bis du ganz nah bist.'],['5,5 bis 9,5 s','Du hauchst auf die Scheibe und malst ein Herz.'],['9,5 bis 12 s','Du lächelst und zwinkerst.']].map(([z,s])=>`<li><b>${z}</b><span>${s}</span></li>`).join('');
+ document.querySelectorAll('.wahl').forEach(w=>w.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===wahl[w.dataset.k])));
+}
+document.querySelectorAll('.wahl').forEach(w=>w.addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;wahl[w.dataset.k]=q.dataset.v;prompts();merken()}));
+prompts();
+document.querySelectorAll('[data-kopie]').forEach(q=>q.addEventListener('click',async()=>{const p=$(q.dataset.kopie);try{await navigator.clipboard.writeText(p.textContent);melde('Kopiert')}catch(e){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}melde(ok?'Kopiert':'Text ist markiert, jetzt kopieren')}}));
+
+/* Prüfliste */
+$('pruef').innerHTML=[['Die Wörter auf der Wand','Bei mir hat die KI beim Laufen Wörter in der Bio verdreht. Ich habe sie im Schnitt mit dem richtigen Text überdeckt. Je kürzer deine Bio, desto weniger kann passieren.'],['Die Zahl 2027','Sie muss in jedem Moment richtig dastehen und ganz im Bild sein. Meine 7 war am Rand leicht angeschnitten.'],['Dein Gesicht ganz nah','Leg ein echtes Foto daneben. Stimmen Augen, Nase und Alter?'],['Das Zwinkern','Bei mir gingen zuerst beide Augen zu. Stört es dich, dann schneide das Video vorher ab.'],['Der Mund beim Hauchen','Er soll klein und rund sein. Ist er zu lange weit offen, lass diese Stelle etwas schneller laufen.'],['Die Hände','Fünf Finger an jeder Hand, auch beim Malen.'],['„KI-generiert“ steht drauf','Klein in der Ecke reicht. Deine Leute sollen wissen, was sie sehen.']].map(([a,b],i)=>`<li><label for="h${i}"><input type="checkbox" id="h${i}"><span><b>${a}</b>${b}</span></label></li>`).join('');
+(stand.haken||[]).forEach((h,i)=>{if($('h'+i))$('h'+i).checked=h===true});
+$('pruef').addEventListener('change',merken);
+}
+</script>
+</body>
+</html>
