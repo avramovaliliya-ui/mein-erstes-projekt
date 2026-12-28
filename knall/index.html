@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Knall: Videoprompt und Anleitung</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(inter-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}
+@font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--wand:#eeece8;--hell:#fbfaf8;--tinte:#151311;--grau:#5f5a54;--linie:#d6d1c9;--samt:#0d1119;--gold:#f3c56b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wand);color:var(--tinte);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,72px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.hell{background:var(--hell)}
+.samt{background:var(--samt);color:#f7f2ea}
+h1{font:700 clamp(48px,11vw,82px)/.95 Caveat,cursive;margin:0 0 14px}
+h2{font-size:clamp(27px,5vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:750}
+h3{font-size:18px;margin:0 0 4px;line-height:1.35}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%;height:auto}
+.kopf{display:grid;gap:26px;align-items:center}
+.film{border-radius:20px;overflow:hidden;background:#222;max-width:340px;margin:0 auto;width:100%}
+.film video{width:100%}
+.klein{font-size:14px;color:var(--grau)}.samt .klein{color:#cfc5b8}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:0;border-radius:12px;background:var(--tinte);color:#fff;font:650 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.knopf.leise{background:#dcd9d4;color:var(--tinte)}
+.knopf.gold{background:var(--gold);color:#1b1408}
+:focus-visible{outline:3px solid #8a5a00;outline-offset:3px}.samt :focus-visible{outline-color:var(--gold)}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+.zwei{display:grid;gap:26px}
+dl{margin:0;display:grid;gap:0}
+dl div{display:grid;grid-template-columns:1fr auto;gap:14px;padding:13px 0;border-top:1px solid var(--linie)}
+dt{font-weight:600}dt span{display:block;font-weight:400;font-size:15px;color:var(--grau)}
+dd{margin:0;font-weight:700;text-align:right}
+.felder{display:grid;gap:12px}
+label,.lbl{font-size:15px;font-weight:600;display:block;margin:0 0 4px}
+input[type=text],textarea{width:100%;font:16px/1.45 Inter,system-ui,sans-serif;padding:11px 12px;border:1px solid #aaa49b;border-radius:10px;background:#fff;color:var(--tinte)}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.datei{position:relative}
+.datei input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.datei:focus-within .knopf{outline:3px solid #8a5a00;outline-offset:3px}
+.wand canvas{width:100%;border-radius:14px;box-shadow:0 12px 34px #0002}
+.wahl button{min-height:46px;padding:9px 16px;border-radius:12px;border:1px solid #aaa49b;background:#fff;font:600 16px Inter,system-ui,sans-serif;color:var(--tinte);cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff;border-color:var(--tinte)}
+ol,ul{padding-left:22px;margin:0 0 16px;max-width:64ch}li{margin-bottom:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:16px;font:14px/1.55 Inter,system-ui,sans-serif;max-height:260px;overflow:auto}
+.prompt{margin:18px 0 8px}
+.prompt .knopf{width:100%;margin-top:10px}
+.schritt{display:grid;gap:24px}
+.bild{max-width:270px;margin:0 auto;width:100%}
+.bild img{border-radius:14px;width:100%}
+.ablauf{list-style:none;padding:0;max-width:none;display:grid;gap:0}
+.ablauf li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--linie);margin:0}
+.ablauf b{font-variant-numeric:tabular-nums}
+.pruef{list-style:none;padding:0;max-width:none;margin:0}
+.pruef label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linie);font-weight:400;font-size:16.5px;margin:0;cursor:pointer}
+.pruef li{margin:0}
+.pruef input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--tinte)}
+.pruef b{display:block}
+#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:12px 20px;border-radius:12px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#info.an{opacity:1}
+#fertig img{width:100%;border-radius:14px;margin:0 0 10px}
+@media(min-width:820px){.kopf{grid-template-columns:1.15fr .85fr}.zwei{grid-template-columns:1fr 1fr;gap:48px}.schritt{grid-template-columns:1.5fr .7fr;gap:52px;align-items:start}.werk{grid-template-columns:1fr .8fr}.bild{margin:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#info{transition:none}}
+
+.nacht{background:#0d1119;color:#f7f2ea}.nacht .klein{color:#c9c6c0}.nacht :focus-visible{outline-color:var(--gold)}
+.lang pre{max-height:380px}
+.moment{border-top:1px solid var(--linie);padding:22px 0;display:grid;gap:16px;grid-template-columns:104px minmax(0,1fr);align-items:start}
+.moment img{border-radius:10px;width:104px}
+.moment p{margin:0 0 10px}
+.moment details{margin-top:12px}
+.moment summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.moment .knopf{width:100%}
+.zahl{display:inline-block;font-variant-numeric:tabular-nums}
+.liste11{columns:2;column-gap:32px;max-width:none}.liste11 li{break-inside:avoid}
+@media(max-width:560px){.liste11{columns:1}}
+@media(min-width:820px){.moment{grid-template-columns:150px minmax(0,1fr);gap:28px}.moment img{width:150px}}
+</style>
+</head>
+<body>
+<header class="band nacht"><div class="in kopf">
+<div>
+<h1>Der Knall</h1>
+<p>Schön, dass du da bist. Hier ist der Videoprompt aus meinem Reel: eine Flasche, ein Schuss, und am Himmel steht 2027.</p>
+<p>Du bekommst den ganzen Prompt zum Kopieren. Darunter zeige ich dir, wie ich das Video gemacht habe und wie du es mit deinem eigenen Gesicht nachbaust.</p>
+<p><a class="knopf gold" href="#video">Zum Videoprompt</a></p>
+<p class="klein">Alle Bilder und das Video auf dieser Seite sind KI-generiert. Niemand sass auf einem Autodach. Bitte mach das auch nie in echt.</p>
+</div>
+<div class="film"><video src="knall.mp4" poster="poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Das fertige Video: Eine Frau sitzt nachts auf einem fahrenden Auto, wirft eine Flasche hoch und trifft sie. Daraus wird eine goldene 2027."></video></div>
+</div></header>
+
+<section class="band hell" id="video"><div class="in">
+<h2>Der Videoprompt</h2>
+<p>Er ist für <b>Happy Wan</b> auf Higgsfield geschrieben. Mit diesem Prompt und elf Bildern kam mein Video beim ersten Versuch so heraus, wie du es oben siehst. Für dich habe ich nur zwei Stellen zur Brille und eine zur Hand angepasst.</p>
+<div class="zwei">
+<div class="prompt lang"><pre id="pv" tabindex="0">[STORY IN ONE BREATH]
+At night a woman sits on the roof of a moving black off-road car, shakes a bottle of sparkling wine, takes a sip, throws the bottle high into the sky, draws a prop pistol, aims and hits it. The bottle bursts and out of foam and glass a giant golden 2027 lights up and stays in the sky while the car drives on toward the skyline.
+
+[CAST LOCK]
+THE WOMAN = the woman from @image10, the same person in every second. Her clothes, boots, hair, jewelry and her glasses, if she wears them, stay exactly as in @image1. She sits in the same place on the roof the whole time, one knee up, boot on the roof.
+THE DRIVER = the blonde woman with sunglasses behind the wheel in @image1. Only these two people.
+THE NUMBER = the golden sparkling 2027 in @image7: four digits, one row, always readable from left to right.
+
+[SET LOCK]
+City road with palms at night, as in @image1, ending at the skyline in @image9. The car drives fast to the left the whole time. Palms, street lamps, houses and the low wall stream past from left to right without a pause, with motion blur; every palm that passes is a new one. Her hair always blows back to the right, away from the driving direction.
+
+[LOOK]
+Live-action phone footage from a second car driving alongside, natural 24fps motion blur, slight handheld shake. Night, warm street light around 3000K on her face, passing lamps brighten and darken her. Real skin with visible pores, real fur moving in the wind. No beauty filter, no CGI look.
+
+[BEATS] One single continuous shot, no cut, real-time speed. Camera at roof height, 28mm, driving beside the car on its left side. It starts level with the headlight, slides slowly back along the car, and at the end the car overtakes it and drives away.
+
+0:00.0–0:00.9 · as in @image1. She holds the bottle high by its neck in her outstretched arm, other hand in her lap, looks into the camera, closed-lip smile.
+0:00.9–0:03.0 · as in @image11. She pulls the bottle down in front of her chest, grips it with both hands and shakes it hard up and down six times, still looking into the camera.
+0:03.0–0:04.7 · as in @image2. She turns her head to the left into profile, tilts it back and takes one sip, both hands on the bottle.
+0:04.7–0:05.0 · The bottle drops from her lips to her lap, foam spills out of its neck.
+0:05.0–0:05.5 · as in @image3. One strong upward swing: she throws the bottle straight up. Her arm stays stretched, hand open and empty. Her other hand stays in her lap. The bottle rises spinning, a white arc of foam behind it. Her eyes follow it.
+0:05.5–0:05.9 · as in @image4. The bottle reaches its highest point at the top edge of the frame. Her throwing hand drops to her waist and comes back with the pistol, elbow bent. She never looks at the pistol, her eyes stay on the bottle.
+0:05.9–0:06.35 · as in @image5. Her arm stretches diagonally up to the left until the elbow is straight. She aims: head back, eyes along the arm, arm completely still for a moment. The bottle falls toward the line of the barrel.
+0:06.4 · THE SHOT. One short orange muzzle flash, her hand kicks back a little. In the same instant the bottle bursts in the air into white foam and green glass.
+0:06.45–0:07.0 · as in @image6. The foam cloud and the green splinters fly outward, turn into golden sparks and snap together into the giant glowing number 2027 high above her. Golden light falls on her face and the car roof. Her arm stays up.
+0:07.0–0:07.9 · as in @image7. She lowers her chin, turns her face to the camera and smiles with closed lips, pistol pointing straight up. The number stays in the sky above her and sparkles. The driver looks at the road, both hands on the wheel.
+0:07.9–0:08.6 · as in @image8. The car overtakes the camera. We see it from behind at an angle, she looks back over her shoulder at the camera. The number stays above her.
+0:08.6–0:10.0 · as in @image9. The car drives away from us in the middle of the wet road toward the skyline and gets smaller, red tail lights and golden light mirrored on the asphalt, spray behind the tires. The 2027 hangs huge above the city, fully visible until the very last frame.
+
+[AUDIO]
+Engine and driving wind; bottle foam fizzing; one dry shot and bursting glass at 0:06.4; a short bright sparkle as the number lights up; then engine and wet tires. No music, no voice.
+
+[RHYTHM]
+Playful until the sip, very fast from the throw to the shot, then calm and proud.
+
+[NEVER]
+No cuts. No text except the number 2027, digits never change or swap. No emblem or lettering on the car. No second bottle. The pistol appears only after the throw and never points at a person or the camera. No teeth. Glasses never appear or disappear. No standing up. The background never freezes. No slow motion. No fade to black.
+
+[IF SOMETHING MUST GIVE]
+Protect in this order: her face → aim, shot and burst → foam turning into a readable 2027 → constant driving motion → throw → sip and shaking.</pre><button class="knopf" type="button" data-kopie="pv">Videoprompt kopieren</button></div>
+<div>
+<h3>Das passiert im Video</h3>
+<ul class="ablauf"><li><b>0 bis 3 s</b><span>Du hältst die Flasche hoch, dann schüttelst du sie.</span></li><li><b>3 bis 4,7 s</b><span>Ein Schluck, Kopf im Profil.</span></li><li><b>4,7 bis 5,5 s</b><span>Du wirfst die Flasche in den Himmel.</span></li><li><b>5,5 bis 6,4 s</b><span>Du ziehst und zielst.</span></li><li><b>6,4 s</b><span>Der Knall. Die Flasche platzt.</span></li><li><b>6,5 bis 7,9 s</b><span>Aus dem Schaum wird 2027. Du lächelst in die Kamera.</span></li><li><b>7,9 bis 10 s</b><span>Das Auto überholt und fährt in die Skyline.</span></li></ul>
+<p><b>Wichtig:</b> Der Prompt allein reicht nicht. Wörter wie <b>@image1</b> zeigen auf deine Bilder. Die machst du in der Anleitung weiter unten.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>So habe ich es gemacht</h2>
+<ol>
+<li><b>Zuerst habe ich zugeschaut.</b> Die Idee mit der Flasche auf dem Autodach habe ich in einem anderen Reel gesehen. Ich habe es in Viertelsekunden angehalten und aufgeschrieben, was wann passiert. Die 2027 ist meine eigene Wendung.</li>
+<li><b>Dann kamen die Bilder.</b> Für jeden Moment eins: hochhalten, schütteln, trinken, werfen, ziehen, zielen, Knall, Lächeln, überholen, Skyline. Zehn Bilder, alle gratis in Gemini. Meine ersten habe ich nach Standbildern aus dem anderen Reel gebaut. Für dich habe ich die Prompts danach neu geschrieben, damit du kein fremdes Video dafür brauchst.</li>
+<li><b>Dann der Prompt.</b> Jede Zeile hat eine Uhrzeit und ein Bild. So muss die KI nichts erfinden.</li>
+<li><b>Dann ein einziger Start.</b> 10 Sekunden, 20 Credits.</li>
+<li><b>Zum Schluss der Schnitt.</b> Der Satz am Anfang und „KI-generiert“ kamen erst danach drauf.</li>
+</ol>
+<p><b>Das ist der Schritt, der bei mir den Unterschied macht:</b> nicht ein Bild für das ganze Video, sondern ein Bild für jeden Moment. Dann bleibst du von der ersten bis zur letzten Sekunde du.</p>
+</div></section>
+
+<section class="band hell"><div class="in zwei">
+<div>
+<h2>Leg dir das bereit</h2>
+<ul>
+<li><b>Ein Foto von vorne.</b> Nur dein Gesicht, Tageslicht, kein Filter.</li>
+<li><b>Ein Foto von der Seite.</b> Das brauchst du hier wirklich, weil du beim Trinken und Zielen im Profil bist.</li>
+<li><b>Ein Bild von deinem Outfit.</b> Dunkle Jacke, Hose, Stiefel. Ohne Logo.</li>
+</ul>
+<p class="klein">Nimm nur Fotos von dir selbst oder von Menschen, die Ja gesagt haben.</p>
+</div>
+<div>
+<h2>Das kostet es</h2>
+<dl>
+<div><dt>Zehn Bilder<span>Gemini, pro Tag begrenzt</span></dt><dd>gratis</dd></div>
+<div><dt>Ein Video<span>Happy Wan auf Higgsfield, 10 Sekunden, 720p</span></dt><dd>20 Credits</dd></div>
+<div><dt>Kleinster Plan bei Higgsfield<span>270 Credits im Monat, der Rest verfällt am Monatsende</span></dt><dd>19 $</dd></div>
+</dl>
+<p class="klein">Stand 28. Dezember 2026. Preise ändern sich oft. Schau vor dem Kauf nach, ob Happy Wan in deinem Plan enthalten ist. Vor jedem Start zeigt dir Higgsfield die Credits an.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in schritt">
+<div>
+<h2>Schritt 1: Dein Startbild</h2>
+<ol>
+<li>Öffne <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> und starte einen neuen Chat.</li>
+<li>Lade hoch, in dieser Reihenfolge: <b>Gesicht von vorne, Gesicht von der Seite, dein Outfit.</b></li>
+<li>Füg den Prompt ein und schick ihn ab.</li>
+</ol>
+<div class="prompt"><pre id="p_start" tabindex="0">Create an image. Photorealistic vertical photo, 9:16, taken with a phone from a second car driving alongside, at night. The woman from image 1 and image 2 sits on the flat roof of a moving black boxy off-road car, turned to the left like the car, one knee up, both boots resting on the flat roof. SAME FACE as in image 1 and image 2: same eyes, nose, lips, age, natural skin texture with visible pores, same hair colour and hairstyle, same glasses if she wears glasses. OUTFIT: only the clothes and boots from image 3, plain belt without any logo. She holds a green bottle of sparkling wine without a label high by its neck in her outstretched arm on the left side of the image, the other hand rests in her lap. She looks into the camera with a soft closed-mouth smile, no teeth. Her hair blows to the right in the wind. CAMERA: at roof height, 28mm, directly beside the car. SIDE VIEW of the car: the hood and the front wheel are at the LEFT edge of the image, the rear of the car is cut off at the right edge, the car drives toward the left. The car fills only the lower half of the frame. The woman sits in the middle of the frame, her whole body is visible, a lot of dark empty night sky above her. Through the open side window we see a blonde woman with sunglasses at the wheel. BACKGROUND: panning shot at high speed. The car and the woman are sharp, everything behind them is strongly streaked sideways by motion blur: palm trees, warm street lamps, low houses with lights, a low light wall along the road. No crossing street, no shop signs. Warm street light on her face, real phone photo, light grain, no beauty filter. No car logo, no lettering, no license plate, no text, no other people, five fingers on each hand.</pre><button class="knopf" type="button" data-kopie="p_start">Prompt fürs Startbild kopieren</button></div>
+<p><b>Auf Deutsch:</b> Du sitzt nachts auf dem Dach eines schwarzen Geländewagens und hältst die Flasche hoch. Das Auto fährt nach links, am Steuer sitzt eine Freundin.</p>
+<p><b>Schau dir zwei Dinge an, bevor du weitermachst:</b> Bist das du? Und zeigt die Motorhaube nach links? Wenn nicht, starte einen neuen Chat mit denselben Fotos. Alle anderen Bilder bauen auf diesem auf.</p>
+</div>
+<div class="bild"><img src="m_start.jpg" alt="Mein Testbild mit genau diesem Prompt: Ich sitze auf dem Autodach und halte die Flasche hoch" width="540" height="960"></div>
+</div></section>
+
+<section class="band hell"><div class="in">
+<h2>Schritt 2: Für jeden Moment ein Bild</h2>
+<p>Für jedes Bild ein <b>neuer Chat</b>. Geh der Reihe nach vor, denn Bild 6 baut auf Bild 5 auf und so weiter. Speichere jedes Bild gleich mit seiner Nummer.</p><p>Alle Prompts habe ich am 28. Dezember mit meinen eigenen Fotos ausprobiert. Die kleinen Bilder daneben sind genau diese Ergebnisse.</p><p><b>Gemini meldet einen Fehler oder sagt Nein?</b> Das ist mir dabei auch ein paarmal passiert. Neuer Chat, dieselben Bilder, derselbe Prompt. Beim zweiten oder dritten Mal ging es.</p>
+<div class="moment"><img src="m_drink.jpg" alt="Testbild: Du drehst den Kopf nach links und trinkst." width="300" height="533" loading="lazy"><div><h3>Bild 2: Der Schluck</h3><p>Du drehst den Kopf nach links und trinkst.</p><p class="klein">Lade hoch: Startbild, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_drink">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_drink" tabindex="0">Create an image, 9:16. Photorealistic. Image 1 is the scene. KEEP EXACTLY from image 1: the same woman, her hair, glasses, clothes and boots, the same black car, the same driver, the same warm night light, the same camera and framing. SAME FACE as in image 2 and image 3, natural skin texture. Her hair blows to the right. CHANGE TWO THINGS. FIRST, THE BACKGROUND: the car has driven a hundred metres further. Remove the palm trees, houses and lamps of image 1 and show a different stretch of the road with other palm trees and other houses at other places, all strongly streaked sideways by motion blur. SECOND, THE MOMENT: She turns her head to the left into profile, tilts it back and takes a sip from the green bottle, both hands on the bottle. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+<div class="moment"><img src="m_throw.jpg" alt="Testbild: Die Flasche fliegt, deine Hand ist leer." width="300" height="533" loading="lazy"><div><h3>Bild 3: Der Wurf</h3><p>Die Flasche fliegt, deine Hand ist leer.</p><p class="klein">Lade hoch: Startbild, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_throw">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_throw" tabindex="0">Create an image, 9:16. Photorealistic. Image 1 is the scene. KEEP EXACTLY from image 1: the same woman, her hair, glasses, clothes and boots, the same black car, the same driver, the same warm night light, the same camera and framing. SAME FACE as in image 2 and image 3, natural skin texture. Her hair blows to the right. CHANGE TWO THINGS. FIRST, THE BACKGROUND: the car has driven a hundred metres further. Remove the palm trees, houses and lamps of image 1 and show a different stretch of the road with other palm trees and other houses at other places, all strongly streaked sideways by motion blur. SECOND, THE MOMENT: She has just thrown the green bottle straight up. Her arm on the left side of the image is stretched up, the hand open and empty. The bottle flies in the dark sky above her hand, turning, with a white arc of foam behind it. She looks up at the bottle, face in profile, lips closed. Her other hand rests in her lap. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+<div class="moment"><img src="m_draw.jpg" alt="Testbild: Die Flasche ist ganz oben, du hast die Film-Requisite in der Hand." width="300" height="533" loading="lazy"><div><h3>Bild 4: Der Griff</h3><p>Die Flasche ist ganz oben, du hast die Film-Requisite in der Hand.</p><p class="klein">Lade hoch: Startbild, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_draw">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_draw" tabindex="0">Create an image, 9:16. Photorealistic. Image 1 is the scene. KEEP EXACTLY from image 1: the same woman, her hair, glasses, clothes and boots, the same black car, the same driver, the same warm night light, the same camera and framing. SAME FACE as in image 2 and image 3, natural skin texture. Her hair blows to the right. CHANGE TWO THINGS. FIRST, THE BACKGROUND: the car has driven a hundred metres further. Remove the palm trees, houses and lamps of image 1 and show a different stretch of the road with other palm trees and other houses at other places, all strongly streaked sideways by motion blur. SECOND, THE MOMENT: The green bottle is now high up in the dark sky near the top edge of the image, with a thin arc of foam behind it. She looks up at it, face in profile, lips closed. Her hand on the left side of the image holds a small black movie prop pistol close to her body at waist height, elbow bent, pointing up into the empty sky. Her other hand rests in her lap. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+<div class="moment"><img src="m_aim.jpg" alt="Testbild: Arm gestreckt, Blick nach oben, die Flasche fällt." width="300" height="533" loading="lazy"><div><h3>Bild 5: Das Zielen</h3><p>Arm gestreckt, Blick nach oben, die Flasche fällt.</p><p class="klein">Lade hoch: Startbild, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_aim">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_aim" tabindex="0">Create an image, 9:16. Photorealistic. Image 1 is the scene. KEEP EXACTLY from image 1: the same woman, her hair, glasses, clothes and boots, the same black car, the same driver, the same warm night light, the same camera and framing. SAME FACE as in image 2 and image 3, natural skin texture. Her hair blows to the right. CHANGE TWO THINGS. FIRST, THE BACKGROUND: the car has driven a hundred metres further. Remove the palm trees, houses and lamps of image 1 and show a different stretch of the road with other palm trees and other houses at other places, all strongly streaked sideways by motion blur. SECOND, THE MOMENT: She stretches her arm on the left side of the image diagonally up to the left, elbow straight, and holds a small black movie prop pistol that points up into the empty sky, at the green bottle that falls high above her in the upper part of the image with a thin arc of foam. Her head is tilted back, face in profile, she looks along her arm, lips closed. Her other hand rests in her lap. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+<div class="moment"><img src="m_shot.jpg" alt="Testbild: Aus Schaum und Scherben wird die 2027." width="300" height="533" loading="lazy"><div><h3>Bild 6: Der Knall</h3><p>Aus Schaum und Scherben wird die 2027.</p><p class="klein">Lade hoch: <b>Bild 5</b>, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_shot">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_shot" tabindex="0">Create an image, 9:16. Photorealistic. Image 1 is the scene. KEEP EXACTLY from image 1: the same woman, her hair, glasses, clothes and boots, the same black car, the same driver, the same warm night light, the same camera and framing. SAME FACE as in image 2 and image 3, natural skin texture. Her hair blows to the right. CHANGE TWO THINGS. FIRST, THE BACKGROUND: the car has driven a hundred metres further. Remove the palm trees, houses and lamps of image 1 and show a different stretch of the road with other palm trees and other houses at other places, all strongly streaked sideways by motion blur. SECOND, THE MOMENT: The green bottle high above her has just burst: white foam and small green glass splinters fly apart, and out of them a giant glowing golden number made of sparkling firework light appears in the upper part of the dark sky: 2027. Exactly four digits in one row, 2, 0, 2, 7, large, fully inside the image, crisp and readable. Golden light falls on her face and on the car roof. Her arm and the prop stay exactly as in image 1. The bottle is gone. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+<div class="moment"><img src="m_smile.jpg" alt="Testbild: Die 2027 bleibt, du schaust in die Kamera." width="300" height="533" loading="lazy"><div><h3>Bild 7: Dein Lächeln</h3><p>Die 2027 bleibt, du schaust in die Kamera.</p><p class="klein">Lade hoch: <b>Bild 6</b>, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_smile">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_smile" tabindex="0">Create an image, 9:16. Photorealistic. Image 1 is the scene. KEEP EXACTLY from image 1: the same woman, her hair, glasses, clothes and boots, the same black car, the same driver, the same warm night light, the same camera and framing. SAME FACE as in image 2 and image 3, natural skin texture. Her hair blows to the right. CHANGE TWO THINGS. FIRST, THE BACKGROUND: the car has driven a hundred metres further. Remove the palm trees, houses and lamps of image 1 and show a different stretch of the road with other palm trees and other houses at other places, all strongly streaked sideways by motion blur. SECOND, THE MOMENT: The foam and the glass splinters are gone. The golden number 2027 stays in the sky exactly as in image 1, same shape, same size, same place. She lowers her chin, turns her face to the camera and smiles softly with closed lips. Her arm is stretched up, the small black movie prop pistol points straight up into the sky. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+<div class="moment"><img src="m_rear.jpg" alt="Testbild: Blick über die Schulter, von schräg hinten." width="300" height="533" loading="lazy"><div><h3>Bild 8: Das Auto überholt</h3><p>Blick über die Schulter, von schräg hinten.</p><p class="klein">Lade hoch: <b>Bild 7</b>, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_rear">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_rear" tabindex="0">Create an image, 9:16. Photorealistic night photo, same evening, a moment later. THE SAME woman, clothes, hair, black car and golden number as in image 1. SAME FACE as in image 2 and image 3. NEW CAMERA: the car has just overtaken us, we see it diagonally from behind, driving away to the left, red tail lights on, spare wheel on the back door, empty plate without letters. The woman still sits on the roof, looks back over her shoulder into the camera and smiles with closed lips, one arm up with the small black movie prop pistol pointing straight up. The golden sparkling number 2027 hangs large in the upper part of the dark sky, exactly the same digits and the same look as in image 1, fully inside the image. Same city road with palm trees and warm street lamps, motion blur. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+<div class="moment"><img src="m_sky.jpg" alt="Testbild: Das Auto fährt in die Stadt, die 2027 steht darüber." width="300" height="533" loading="lazy"><div><h3>Bild 9: Die Skyline</h3><p>Das Auto fährt in die Stadt, die 2027 steht darüber.</p><p class="klein">Lade hoch: <b>Bild 7</b>, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_sky">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_sky" tabindex="0">Create an image, 9:16. Photorealistic night photo, the last frame of the same video. THE SAME black car, the same woman on its roof and the same golden number as in image 1. NEW CAMERA: we stand in the middle of a wet city road. The car drives away from us in the centre of the road toward a big city skyline with lit skyscrapers. The car is small, seen exactly from behind, red tail lights mirrored on the wet asphalt, spray behind the tires. The woman sits on the roof with her back to us, one arm raised, hair blowing. The golden sparkling number 2027 hangs huge above the city, exactly the same digits and the same look as in image 1, fully inside the image, its golden light mirrored on the road. Palm trees and street lamps on both sides. No car logo, no lettering, empty plate, no other people, no other cars.</pre></details></div></div>
+<div class="moment"><img src="m_shake.jpg" alt="Testbild: Du schüttelst die Flasche mit beiden Händen." width="300" height="533" loading="lazy"><div><h3>Bild 11: Das Schütteln</h3><p>Du schüttelst die Flasche mit beiden Händen.</p><p class="klein">Lade hoch: Startbild, Gesicht vorne, Gesicht seitlich</p><button class="knopf" type="button" data-kopie="p_shake">Prompt kopieren</button><details><summary>Prompt lesen</summary><pre id="p_shake" tabindex="0">Create an image, 9:16. Photorealistic. Image 1 is the scene. KEEP EXACTLY from image 1: the same woman, her hair, glasses, clothes and boots, the same black car, the same driver, the same warm night light, the same camera and framing. SAME FACE as in image 2 and image 3, natural skin texture. Her hair blows to the right. CHANGE TWO THINGS. FIRST, THE BACKGROUND: the car has driven a hundred metres further. Remove the palm trees, houses and lamps of image 1 and show a different stretch of the road with other palm trees and other houses at other places, all strongly streaked sideways by motion blur. SECOND, THE MOMENT: She holds the green bottle with both hands in front of her chest and shakes it, slight motion blur on the bottle. She still looks into the camera with a soft closed-mouth smile. No car logo, no lettering, no other people, five fingers on each hand, no teeth.</pre></details></div></div>
+
+<p class="klein">Bild 10 fehlt hier nicht: Das ist dein echtes Gesichtsfoto von vorne.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schritt 3: Das Video</h2>
+<ol>
+<li>Öffne <a href="https://higgsfield.ai" target="_blank" rel="noopener">Higgsfield</a>, geh auf Video und wähle <b>Happy Wan</b>.</li>
+<li>Lade elf Bilder als <b>Referenzbilder</b> hoch, nicht als Startbild. Die Reihenfolge muss stimmen:</li>
+</ol>
+<ol class="liste11">
+<li>Startbild</li><li>Der Schluck</li><li>Der Wurf</li><li>Der Griff</li><li>Das Zielen</li><li>Der Knall</li><li>Dein Lächeln</li><li>Das Auto überholt</li><li>Die Skyline</li><li>Dein echtes Gesichtsfoto</li><li>Das Schütteln</li>
+</ol>
+<ol start="3">
+<li>Stell ein: <b>10 Sekunden, 9:16, 720p, Ton an.</b></li>
+<li>Füg den <a href="#video">Videoprompt</a> ein. Schau auf die Credits. Dann erst starten.</li>
+</ol>
+<p class="klein">Ehrlich gesagt: Mein Video habe ich mit meinen ersten Bildern gemacht, nicht mit den Testbildern hier. Der Ablauf ist derselbe, aber dein Ergebnis wird etwas anders aussehen.</p>
+<h3>Danach im Schnitt</h3>
+<p>Setz deinen ersten Satz in den dunklen Himmel, nie über dich. Schreib „KI-generiert“ klein in die Ecke. Das Lied wählst du erst in Instagram, am besten eins, das genau beim Knall lauter wird.</p>
+<p class="klein">Silvester ist vorbei? Dann tausch „2027“ in den Prompts gegen ein eigenes kurzes Wort. Das habe ich selbst noch nicht getestet.</p>
+</div></section>
+
+<section class="band hell"><div class="in">
+<h2>Schau genau hin, bevor du postest</h2>
+<p>Auch mein Video ist nicht perfekt. Halte deins Bild für Bild an und hak ab, was stimmt.</p>
+<ul class="pruef" id="pruef"><li><label for="h0"><input type="checkbox" id="h0"><span><b>Die 2027</b>Halte das Video ab dem Knall mehrmals an. Es müssen immer die vier richtigen Ziffern sein.</span></label></li><li><label for="h1"><input type="checkbox" id="h1"><span><b>Dein Gesicht</b>Leg ein echtes Foto daneben. Schau vor allem beim Lächeln nach dem Schuss genau hin.</span></label></li><li><label for="h2"><input type="checkbox" id="h2"><span><b>Fährt das Auto wirklich?</b>Schau nur auf die Palmen. Stehen sie still, wirkt das ganze Video falsch. Darum steht im Prompt, dass jede Palme eine neue ist, und darum hat jedes Bild einen anderen Hintergrund.</span></label></li><li><label for="h3"><input type="checkbox" id="h3"><span><b>Der Ablauf</b>Bei mir hat die KI das Schütteln übersprungen und gleich getrunken. Der Schuss kam etwas früher als geplant. Mich stört das nicht, aber ich wollte es dir sagen.</span></label></li><li><label for="h4"><input type="checkbox" id="h4"><span><b>Kleine Dinge an der Kleidung</b>Bei mir blitzt kurz eine Gürtelschnalle auf, die ich nicht wollte. Nimm am besten ein Outfit ohne Logo.</span></label></li><li><label for="h5"><input type="checkbox" id="h5"><span><b>„KI-generiert“ steht drauf</b>Klein in der Ecke reicht. Deine Leute sollen wissen, was sie sehen.</span></label></li></ul>
+</div></section>
+
+<section class="band samt"><div class="in zwei">
+<div>
+<h2>Und wenn du mehr willst als ein Video?</h2>
+<p>Dann schau dir SAIP 2.0 an, das KI-System von Zoé (@zoe.ki.content.creator). Darin geht es um deinen KI-Avatar, um Reels und Sprechvideos, um fertige Prompt-Sammlungen und darum, wie du dir damit online etwas aufbaust. Der Kurs ist auf Deutsch und Englisch. Ich habe ihn selbst.</p>
+<p><a class="knopf gold" href="https://zoekicontentcreator.mytentary.com/saip2-0?aref=102908" target="_blank" rel="noopener sponsored">SAIP anschauen, 249 €</a></p>
+<p class="klein">Werbung · Affiliate-Link: Kaufst du darüber, bekomme ich eine Provision. Für dich bleibt der Preis gleich. Für manche KI-Werkzeuge zahlst du zusätzlich.</p>
+</div>
+<div>
+<h2>Zeig mir deinen Knall</h2>
+<p>Hängst du irgendwo fest? Schreib mir auf Instagram. Und wenn dein Video fertig ist, markier mich. Ich will sehen, was bei dir aus der Flasche kommt.</p>
+<p><a href="https://www.instagram.com/liliyaavramova.ki" target="_blank" rel="noopener">@liliyaavramova.ki</a><br><a href="https://www.liliyaavramova.com" target="_blank" rel="noopener">liliyaavramova.com</a></p>
+</div>
+</div></section>
+<div id="info" role="status" aria-live="polite"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const melde=t=>{const i=$('info');i.textContent=t;i.classList.add('an');clearTimeout(melde.t);melde.t=setTimeout(()=>i.classList.remove('an'),2200)};
+document.querySelectorAll('[data-kopie]').forEach(q=>q.addEventListener('click',async()=>{const p=$(q.dataset.kopie);try{await navigator.clipboard.writeText(p.textContent);melde('Kopiert')}catch(e){const d=p.closest('details');if(d)d.open=true;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}melde(ok?'Kopiert':'Text ist markiert, jetzt kopieren')}}));
+const h=[...document.querySelectorAll('#pruef input')];
+try{(JSON.parse(localStorage.getItem('knall')||'[]')).forEach((v,i)=>{if(h[i])h[i].checked=v===true})}catch(e){}
+$('pruef').addEventListener('change',()=>{try{localStorage.setItem('knall',JSON.stringify(h.map(x=>x.checked)))}catch(e){}});
+}
+</script>
+</body>
+</html>
