@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motivation fängt an. Dranbleiben baut auf.</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(inter-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}
+@font-face{font-family:Serif1;src:url(serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:light;--putz:#d9d5cc;--sand:#ecdcc4;--hell:#faf6ef;--tinte:#1c1713;--grau:#5d544b;--linie:#d3c8b8;--ziegel:#9c3f20;--braun:#5a3212}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hell);color:var(--tinte);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,72px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.sand{background:var(--sand)}.putz{background:var(--putz)}
+.titel{display:grid;grid-template-columns:1fr 1fr;border-bottom:3px solid #fff}
+.titel>span{padding:clamp(26px,7vw,64px) 10px;text-align:center;display:block}
+.titel>span:first-child{background:var(--putz);border-right:3px solid #fff;font-weight:850;font-size:clamp(23px,6.2vw,54px);line-height:1.15;letter-spacing:-.03em}
+.titel>span:last-child{background:var(--sand);color:var(--braun);font:italic 400 clamp(30px,8vw,70px)/.95 Serif1,serif}
+h1{margin:0;font-size:inherit}
+h2{font-size:clamp(26px,5vw,37px);line-height:1.14;letter-spacing:-.02em;margin:0 0 12px;font-weight:760}
+h3{font-size:19px;margin:0 0 6px;line-height:1.35}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%;height:auto}
+.zwei{display:grid;gap:28px}
+.film{border-radius:18px;overflow:hidden;max-width:320px;margin:0 auto;width:100%;background:#333}
+.film video{width:100%}
+.klein{font-size:14.5px;color:var(--grau)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:0;border-radius:12px;background:var(--ziegel);color:#fff;font:650 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.knopf.leise{background:#fff;color:var(--tinte);border:1px solid #a99c8b}
+.knopf:disabled{background:#cbbfb0;color:#5d544b;cursor:default}
+:focus-visible{outline:3px solid #1f4d3a;outline-offset:3px}
+ul,ol{padding-left:22px;margin:0 0 16px;max-width:64ch}li{margin-bottom:8px}
+dl{margin:0}dl div{display:grid;grid-template-columns:1fr auto;gap:14px;padding:13px 0;border-top:1px solid #0002}
+dt{font-weight:600}dt span{display:block;font-weight:400;font-size:15px;color:var(--grau)}dd{margin:0;font-weight:700;text-align:right}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+.wahl button{min-height:46px;padding:9px 20px;border-radius:12px;border:1px solid #a99c8b;background:#fff;font:600 16px Inter,system-ui,sans-serif;color:var(--tinte);cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+details{background:#fff;border:1px solid var(--linie);border-radius:14px;margin:0 0 12px}
+summary{cursor:pointer;padding:15px 16px;font-weight:650;min-height:50px}
+details>div{padding:0 16px 16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;background:var(--hell);border-radius:10px;padding:14px;font:14px/1.55 Inter,system-ui,sans-serif;max-height:240px;overflow:auto}
+details .knopf,.voll{width:100%}
+.bild{max-width:270px;margin:0 auto;width:100%}.bild img{width:100%;border-radius:14px}
+.schritt{display:grid;gap:26px}
+.datei{position:relative;display:block}.datei input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.datei .knopf{width:100%}.datei:focus-within .knopf{outline:3px solid #1f4d3a;outline-offset:3px}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#c{width:100%;max-width:270px;margin:0 auto;border-radius:14px}
+.zeiten{list-style:none;padding:0;max-width:none}.zeiten li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid #0002;margin:0}
+.pruef{list-style:none;padding:0;max-width:none;margin:0}.pruef li{margin:0}
+.pruef label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linie);cursor:pointer}
+.pruef input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ziegel)}.pruef b{display:block}
+.kurs{background:#17392c;color:#f6efe2}.kurs .klein{color:#d3d9cc}.kurs .knopf{background:#f1d9ae;color:#22180b}.kurs :focus-visible{outline-color:#f1d9ae}
+#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:12px 20px;border-radius:12px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}#info.an{opacity:1}
+@media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:50px}.schritt{grid-template-columns:1.6fr .7fr;gap:52px;align-items:start}.bild{margin:0}.oben{grid-template-columns:1.2fr .8fr;align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#info{transition:none}}
+</style>
+</head>
+<body>
+<h1 class="titel"><span>Motivation<br>fängt an.</span><span>Dranbleiben<br>baut auf.</span></h1>
+
+<section class="band"><div class="in zwei oben">
+<div>
+<h2>Schön, dass du drangeblieben bist</h2>
+<p>Hier baust du das Video aus meinem Reel mit deinem eigenen Gesicht. Du stehst zweimal im selben Zimmer: links auf der Baustelle, rechts ein Jahr später.</p>
+<p>Du machst sechs Bilder und daraus ein Video von 15 Sekunden. Die Prompts sind fertig, du kopierst sie nur.</p>
+<p><a class="knopf" href="#links">Mit dem ersten Bild anfangen</a></p>
+<p class="klein">Alle Bilder und das Video auf dieser Seite sind KI-generiert.</p>
+</div>
+<div class="film"><video src="dran.mp4" poster="poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Das fertige Video: Links stürzt der Ziegelturm ein und die Frau fängt neu an, rechts wächst er Stein für Stein"></video></div>
+</div></section>
+
+<section class="band sand"><div class="in zwei">
+<div>
+<h2>Leg dir das bereit</h2>
+<ul>
+<li><b>Dein Gesicht von vorne.</b> Tageslicht, kein Filter.</li>
+<li><b>Dein Gesicht von der Seite.</b> Gleicher Tag, gleiches Licht.</li>
+<li><b>Ein Foto von dir ganz, von Kopf bis Fuss.</b> Enge Kleidung hilft. Ohne dieses Foto hat die KI mir einen fremden Körper gegeben.</li>
+<li><b>Zwei Outfits als Foto.</b> Links Alltag, rechts etwas, in dem du dich stark fühlst.</li>
+</ul>
+<p class="klein">Nimm nur Fotos von dir selbst. Lade kein Bild einer fremden Frau als Vorlage hoch, sonst mischt sich ihr Körper mit deinem.</p>
+</div>
+<div>
+<h2>Das kostet es</h2>
+<dl>
+<div><dt>Sechs Bilder<span>Google Flow mit Nano Banana, bei mir mit Google-Abo 0 Punkte</span></dt><dd>0 Punkte</dd></div>
+<div><dt>Ein Video<span>Muse Video 2.0 auf Higgsfield, 15 Sekunden, 720p</span></dt><dd>15 Credits</dd></div>
+<div><dt>Kleinster Plan bei Higgsfield<span>270 Credits im Monat</span></dt><dd>19 $</dd></div>
+</dl>
+<p class="klein">Stand Ende Dezember 2026. Preise ändern sich oft. Schau vor dem Kauf nach, ob Muse in deinem Plan enthalten ist.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Trägst du eine Brille?</h2>
+<p>Dann passen sich deine Prompts an.</p>
+<div class="reihe wahl" role="group" aria-label="Brille"><button type="button" data-v="">Nein</button><button type="button" data-v="1">Ja</button></div>
+</div></section>
+
+<section class="band putz" id="links"><div class="in schritt">
+<div>
+<h2>1. Die linke Seite: Motivation</h2>
+<p>Öffne <a href="https://flow.google.com" target="_blank" rel="noopener">Google Flow</a>, wähle Bild und stell das Format <b>1:4</b> ein. Das ist genau eine Hälfte vom Video. Mach die Bilder der Reihe nach.</p>
+<div id="pl"></div>
+</div>
+<div class="bild"><img src="start.jpg" alt="Mein Startbild: links der schiefe Turm auf der Baustelle, rechts der gerade Turm im fertigen Zimmer" width="480" height="853"></div>
+</div></section>
+
+<section class="band sand"><div class="in schritt">
+<div>
+<h2>2. Die rechte Seite: Dranbleiben</h2>
+<p>Hier kommt dein fertiges Bild 1 dazu. So bleibt es dasselbe Zimmer, nur ein Jahr später.</p>
+<div id="pr"></div>
+</div>
+<div class="bild"><img src="schluss.jpg" alt="Mein Schlussbild: links knie ich vor dem neuen kleinen Stapel, rechts steht der hohe fertige Turm" width="480" height="853"></div>
+</div></section>
+
+<section class="band"><div class="in zwei">
+<div>
+<h2>3. Zwei Hälften werden ein Bild</h2>
+<p>Wähle links und rechts, der Rest passiert von selbst. Mach das dreimal:</p>
+<ol>
+<li><b>Anfang:</b> Bild 1 und Bild 4</li>
+<li><b>Mitte:</b> Bild 2 und Bild 5</li>
+<li><b>Schluss:</b> Bild 3 und Bild 6</li>
+</ol>
+<div class="paar">
+<label class="datei"><span class="knopf leise" id="nl">Linkes Bild</span><input type="file" accept="image/*" id="fl" aria-label="Linkes Bild wählen"></label>
+<label class="datei"><span class="knopf leise" id="nr">Rechtes Bild</span><input type="file" accept="image/*" id="fr" aria-label="Rechtes Bild wählen"></label>
+</div>
+<button class="knopf voll" id="sp" type="button" disabled>Bild speichern</button>
+<p class="klein" style="margin-top:12px">Deine Bilder bleiben auf deinem Gerät, sie werden nirgendwohin geschickt.</p>
+</div>
+<div><canvas id="c" width="1080" height="1920" role="img" aria-label="Vorschau vom geteilten Bild"></canvas><div id="halt" hidden><p class="klein" style="margin:12px auto;text-align:center">Kein Download? Halte dieses Bild gedrückt und sichere es:</p><img id="hb" alt="Dein fertiges geteiltes Bild" style="max-width:270px;margin:auto;width:100%"></div></div>
+</div></section>
+
+<section class="band putz"><div class="in zwei">
+<div>
+<h2>4. Das Video</h2>
+<ol>
+<li>Öffne <a href="https://higgsfield.ai" target="_blank" rel="noopener">Higgsfield</a>, geh auf Video und wähle <b>Muse Video 2.0</b>.</li>
+<li>Lade als Referenzbilder hoch, genau in dieser Reihenfolge: <b>Anfang, Mitte, Schluss, Gesicht vorne, Gesicht Seite, ganzer Körper.</b></li>
+<li>Stell ein: <b>15 Sekunden, 9:16.</b></li>
+<li>Füg den Prompt ein und schau auf die Credits. Dann erst starten.</li>
+</ol>
+<div id="pv"></div>
+<p>Danach setzt du den Text in CapCut darüber. „Motivation“ links, „Dranbleiben“ rechts, und „KI-generiert“ klein in die Ecke.</p>
+</div>
+<div>
+<h3>Das passiert im Video</h3>
+<ul class="zeiten">
+<li><b>0 bis 3,5 s</b><span>Links stapelst du hastig. Rechts legst du ruhig Stein auf Stein.</span></li>
+<li><b>3,5 bis 7 s</b><span>Links hast du genug und fasst dir an den Kopf. Rechts wächst der Turm.</span></li>
+<li><b>7 bis 8 s</b><span>Links stürzt alles ein.</span></li>
+<li><b>8 bis 13 s</b><span>Links kniest du dich hin und fängst neu an. Rechts legst du den letzten Stein.</span></li>
+<li><b>13 bis 15 s</b><span>Beide schauen in die Kamera.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schau genau hin, bevor du postest</h2>
+<ul class="pruef" id="pf"></ul>
+</div></section>
+
+<section class="band kurs"><div class="in zwei">
+<div>
+<h2>Und wenn dein Avatar auch sprechen soll?</h2>
+<p>Dann schau dir The Talking Head Secrets an, den KI-Kurs von Laura Caruso. Darin geht es um deinen eigenen KI-Avatar, natürliches Sprechen und gute Skripte. Ich habe den Kurs selbst.</p>
+<p><a class="knopf" href="https://www.laura-caruso.de/p/6e7LZY?aref=102908" target="_blank" rel="noopener sponsored">Den Kurs anschauen, 187 €</a></p>
+<p class="klein">Werbung · Affiliate-Link: Kaufst du darüber, bekomme ich eine Provision. Für dich bleibt der Preis gleich.</p>
+</div>
+<div>
+<h2>Zeig mir deinen Turm</h2>
+<p>Hängst du irgendwo fest? Schreib mir auf Instagram. Und wenn dein Video fertig ist, markier mich.</p>
+<p><a href="https://www.instagram.com/liliyaavramova.ki" target="_blank" rel="noopener">@liliyaavramova.ki</a><br><a href="https://www.liliyaavramova.com" target="_blank" rel="noopener">liliyaavramova.com</a></p>
+</div>
+</div></section>
+<div id="info" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let st={};try{st=JSON.parse(localStorage.getItem('dran')||'{}')||{}}catch(e){}
+const merk=()=>{try{localStorage.setItem('dran',JSON.stringify(st))}catch(e){}};
+const melde=t=>{const i=$('info');i.textContent=t;i.classList.add('an');clearTimeout(melde.t);melde.t=setTimeout(()=>i.classList.remove('an'),2200)};
+const KAM='Candid real photograph, vertical, taken with a phone on a tripod, natural window light from the left, true colours, slight grain, nothing polished.';
+const ENDE='Candid real photograph, true colours, slight grain, soft natural shadows. No text.';
+const br=()=>st.b?', same glasses':', no glasses';
+const frau=()=>`The woman: use images 1 and 2 for her face and image 3 for her body, natural proportions exactly as in image 3. Same face as in the photos: same age, same skin, same hair${br()}. Not younger, not smoothed. She wears exactly the clothes from image 4.`;
+const gleich=(r,z)=>`Image 1 (the ${r}) is the photograph. Same photograph ${z}: same room, same light, same camera position, same framing and zoom, same woman, same face${br()}, same clothes. Use images 2 and 3 only to keep her face exact, image 4 only for her body. Change only this:`;
+const FOLGE='dein fertiges Bild ';
+const L=[
+['Bild 1: Der schiefe Turm','Gesicht vorne, Gesicht Seite, ganzer Körper, Outfit für links',()=>`${KAM} An old apartment in the middle of a renovation: a tall bare wall with patchy raw plaster in warm beige and grey, a window at the left edge, a simple wooden stepladder leaning against the wall in the back, one paint bucket on the dusty herringbone wooden floor. The upper half of the picture is only bare plaster wall. ${frau()} She stands on the left, full body from head to shoes, about half of the picture height, feet near the bottom edge. Right next to her on the right stands a crooked, hastily stacked, leaning tower of red clay bricks, reaching her chest. She holds one more brick above it with both hands and looks into the camera with a small eager smile, mouth closed. She really stands in this room: soft natural shadows on the floor and wall, same light on her, the bricks and the wall. A few loose bricks and red crumbs on the floor. No text, no logo, one woman only, five fingers on each hand.`],
+['Bild 2: Der Einsturz',FOLGE+'1, Gesicht vorne, Gesicht Seite, ganzer Körper',()=>`${gleich('renovation room','a moment later')} the brick tower has just collapsed. At its old spot on the right only a small stump of three layers is left, many loose red bricks and crumbs lie scattered on the floor in front of her, a little red dust hangs low in the air. She stands on the left at the same spot, a small step back, no brick in her hands, both hands raised open at chest height in surprise, eyes wide, looking down at the fallen bricks, mouth closed. The wall, the window and the ladder stay exactly as in image 1. One woman only, two arms, five fingers on each hand. ${ENDE}`],
+['Bild 3: Der neue Anfang',FOLGE+'1, Gesicht vorne, Gesicht Seite, ganzer Körper',()=>`${gleich('renovation room','a few minutes later')} the crooked tower has collapsed and is gone. At the same spot on the right there is a small, straight new start of only five layers of bricks. She kneels on the floor on the left next to it, on both knees, turned three quarters to the right, and holds one brick just above the small stack with both hands. Her head is now much lower in the picture, about where her waist was before. She looks into the camera with a small hopeful smile, mouth closed. Loose fallen bricks, red crumbs and a little dust lie around on the floor. The whole upper part of the wall, the window and the ladder stay exactly as in image 1. One woman only, two arms, five fingers on each hand. ${ENDE}`]];
+const R=[
+['Bild 4: Ein Jahr später','Gesicht vorne, Gesicht Seite, ganzer Körper, Outfit für rechts, dein fertiges Bild 1',()=>`${KAM} Image 5 shows a room in the middle of a renovation. Show exactly this same room from the same camera position a year later, now finished and lived in: same window on the left, same high wall, same corner, same herringbone floor, but the wall is smoothly plastered and painted in a warm sand beige, the parquet is sanded and oiled, warm late afternoon sun falls through the window. Where the ladder stood there is now a simple wooden sideboard with a small lamp and a green plant in a pot, a little out of the way behind her. The upper half of the picture is only the calm painted wall. ${frau()} She stands on the right, full body from head to shoes, same size as the woman in image 5, feet near the bottom edge. Right next to her on the left stands a perfectly straight tower of red clay bricks, only up to her waist. She calmly holds one more brick just above it with both hands and looks into the camera with a warm calm smile, mouth closed. She really stands in this room: soft natural shadows on the floor and wall, same light on her, the bricks and the wall. No text, no logo, one woman only, five fingers on each hand.`],
+['Bild 5: Der Turm wächst',FOLGE+'4, Gesicht vorne, Gesicht Seite, ganzer Körper',()=>`${gleich('finished cosy room','a while later')} the brick tower at the same spot, with the same width, has grown and is perfectly straight, its top is now just above the top of her head. She stands at the same spot to the right of the tower, turned a little towards it, both arms raised, and places one brick on the very top with both hands, looking calmly at that brick, mouth closed. The wall, the furniture, the lamp and the window stay exactly as in image 1. One woman only, two arms, five fingers on each hand. ${ENDE}`],
+['Bild 6: Fertig',FOLGE+'4, Gesicht vorne, Gesicht Seite, ganzer Körper',()=>`${gleich('finished cosy room','a while later')} the brick tower at the same spot, with the same width, is now finished. It is perfectly straight and taller than she is: exactly six layers of bricks rise above the top of her head, not more, with a lot of empty wall above it. It is made of evenly laid red bricks. No brick in her hands. She stands to the right of the tower, right beside it, one hand rests flat on the side of the tower at shoulder height, the other arm hangs relaxed. She looks into the camera with a warm proud smile, mouth closed. The wall, the furniture, the lamp and the window stay exactly as in image 1. One woman only, two arms, five fingers on each hand. ${ENDE}`]];
+const VIDEO=`References: @image1 is the exact first frame. @image2 is the exact picture at second 8. @image3 is the exact last frame. @image4 and @image5 show the woman's face, @image6 shows her body; use these three only to keep her identical, never show them as a picture.
+
+Vertical 9:16 split screen, one single continuous 15-second shot, no cuts. [Camera completely locked on a tripod, no zoom, no pan, same framing as @image1 from start to end.] A thin white vertical line divides the picture exactly in the middle and never moves. The same woman is on both sides, each side is its own scene, exactly one woman per side, nothing crosses the line. Rooms, clothes and light on both sides stay exactly as in @image1.
+
+Start exactly on @image1.
+
+[0-3.5 s] LEFT: she hastily puts two bricks on the crooked tower, it wobbles and leans more. RIGHT: she calmly places one brick after another on the straight tower and aligns each one, the tower grows to her shoulders.
+[3.5-7 s] LEFT: she loses interest, lets go, turns away from the tower, her arms drop, then she puts both hands to her head while the crooked tower keeps leaning towards her. RIGHT: she keeps stacking in the same calm rhythm, the tower reaches her eyes, then the top of her head.
+[7-8 s] LEFT: the crooked tower tips over to the left in front of her and crashes onto the floor with real weight and a little red dust, only a small stump stays; she steps back with both hands raised and looks down at the bricks, mouth closed. RIGHT: with both arms raised she places the next brick on top. Both sides now look exactly like @image2.
+[8-9.5 s] LEFT: she stands stunned and looks at the fallen bricks. RIGHT: the tower grows further above her head, brick by brick.
+[9.5-12 s] LEFT: she takes a breath, kneels down beside the stump, straightens it into a small new stack and picks up one brick. RIGHT: she places the last brick, the tower is finished, she lowers her arms.
+[12-13 s] LEFT: she holds the brick just above the small stack with both hands. RIGHT: she rests one hand on the side of the tall straight tower.
+[13-15 s] Both sides reach exactly @image3 and hold it: both women look into the camera with a soft closed-mouth smile and only breathe.
+
+The right tower only ever grows, never gets lower, never leans, no brick is ever removed. Bricks are heavy and solid, they never melt, float or appear from nowhere. Natural hands with five fingers. Mouths stay closed. No speech, no dialogue, no voices, nobody says a word. Sound: only bricks clicking on each other and one heavy crash at 7.5 seconds, quiet room sound. No music, no text.`;
+const V=[['Prompt fürs Video','Anfang, Mitte, Schluss, Gesicht vorne, Gesicht Seite, ganzer Körper',()=>VIDEO]];
+const listen={pl:L,pr:R,pv:V};
+function bau(){for(const [id,l] of Object.entries(listen))$(id).innerHTML=l.map(([t,h],i)=>`<details${i?'':' open'}><summary>${t}</summary><div><p><b>Hochladen, in dieser Reihenfolge:</b> ${h}.</p><pre id="${id}${i}" tabindex="0"></pre><button class="knopf" type="button" data-k="${id}${i}">Prompt kopieren</button></div></details>`).join('')}
+function text(){for(const [id,l] of Object.entries(listen))l.forEach(([,,f],i)=>$(id+i).textContent=f());document.querySelectorAll('.wahl button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===(st.b||'')))}
+bau();text();
+document.querySelector('.wahl').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;st.b=q.dataset.v;text();merk()});
+document.addEventListener('click',async e=>{const q=e.target.closest('[data-k]');if(!q)return;const p=$(q.dataset.k);try{await navigator.clipboard.writeText(p.textContent);melde('Kopiert')}catch(_){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}melde(ok?'Kopiert':'Text ist markiert, jetzt kopieren')}});
+
+/* Zwei Hälften */
+const x=$('c').getContext('2d'),b={};
+function mal(){[['l',0,'#cbc6bc','links'],['r',540,'#e2cfb2','rechts']].forEach(([k,o,f,t])=>{const q=b[k];if(q){const s=Math.max(540/q.width,1920/q.height),w=540/s,h=1920/s;x.drawImage(q,(q.width-w)/2,(q.height-h)*.65,w,h,o,0,540,1920)}else{x.fillStyle=f;x.fillRect(o,0,540,1920);x.fillStyle='#4a4037';x.font='600 44px Inter, sans-serif';x.textAlign='center';x.fillText(t,o+270,960)}});x.fillStyle='#fff';x.fillRect(537,0,6,1920);$('sp').disabled=!(b.l&&b.r)}
+const lad=(k,n)=>async e=>{const d=e.target.files[0];if(!d)return;try{b[k]=await createImageBitmap(d);$(n).textContent=(k=='l'?'Links':'Rechts')+' ist drin';$('halt').hidden=true;mal()}catch(_){melde('Dieses Bild konnte ich nicht öffnen.')}e.target.value=''};
+$('fl').addEventListener('change',lad('l','nl'));$('fr').addEventListener('change',lad('r','nr'));
+$('sp').addEventListener('click',()=>$('c').toBlob(z=>{const u=URL.createObjectURL(z);$('hb').src=u;$('halt').hidden=false;const a=document.createElement('a');a.href=u;a.download='geteiltes-bild.png';document.body.append(a);a.click();a.remove();melde('Dein Bild ist fertig')},'image/png'));
+mal();
+
+$('pf').innerHTML=[['Dein Gesicht','Leg ein echtes Foto daneben. Stimmen Augen, Nase und Alter? Wenn nicht, mach das Bild neu, bevor du Credits ausgibst.'],['Dein Körper','Sieht er wirklich aus wie deiner? Bei mir war das der erste Fehler.'],['Dasselbe Zimmer','Fenster, Ecke und Boden sollen links und rechts am selben Platz sein.'],['Der Turm rechts','Er darf nur wachsen. Bei mir wurde er im Bild zuerst viel zu hoch, ich musste ihn kürzen.'],['Der Einsturz','Bei mir fällt der Turm nach rechts, obwohl links im Prompt steht. Entscheide selbst, ob dich das stört.'],['Die Hände','Fünf Finger an jeder Hand, auch beim Stapeln.'],['„KI-generiert“ steht drauf','Klein in der Ecke reicht. Deine Leute sollen wissen, was sie sehen.']].map(([a,t],i)=>`<li><label><input type="checkbox" id="h${i}"><span><b>${a}</b>${t}</span></label></li>`).join('');
+(Array.isArray(st.h)?st.h:[]).forEach((v,i)=>{if($('h'+i))$('h'+i).checked=v===true});
+$('pf').addEventListener('change',()=>{st.h=[...document.querySelectorAll('#pf input')].map(q=>q.checked);merk()});
+}
+</script>
+</body>
+</html>
