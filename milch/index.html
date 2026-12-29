@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>„War doch nur Spass.“ Alle Prompts zum Katzen-Video</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(inter-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}
+@font-face{font-family:Serif1;src:url(serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:light;--putz:#e7dccd;--sand:#f1e9dd;--hell:#fffdf8;--tinte:#21120c;--grau:#5f4f45;--linie:#d9cbbb;--ziegel:#7a2e17;--braun:#3a160b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hell);color:var(--tinte);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,72px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.sand{background:var(--sand)}.putz{background:var(--putz)}
+h1{margin:0;font-size:inherit}
+h2{font-size:clamp(26px,5vw,37px);line-height:1.14;letter-spacing:-.02em;margin:0 0 12px;font-weight:760}
+h3{font-size:19px;margin:0 0 6px;line-height:1.35}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%;height:auto}
+.zwei{display:grid;gap:28px}
+.film{border-radius:18px;overflow:hidden;max-width:320px;margin:0 auto;width:100%;background:#333}
+.film video{width:100%}
+.klein{font-size:14.5px;color:var(--grau)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:0;border-radius:12px;background:var(--ziegel);color:#fff;font:650 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.knopf.leise{background:#fff;color:var(--tinte);border:1px solid #a99c8b}
+.knopf:disabled{background:#cbbfb0;color:#5d544b;cursor:default}
+:focus-visible{outline:3px solid #1f4d3a;outline-offset:3px}
+ul,ol{padding-left:22px;margin:0 0 16px;max-width:64ch}li{margin-bottom:8px}
+dl{margin:0}dl div{display:grid;grid-template-columns:1fr auto;gap:14px;padding:13px 0;border-top:1px solid #0002}
+dt{font-weight:600}dt span{display:block;font-weight:400;font-size:15px;color:var(--grau)}dd{margin:0;font-weight:700;text-align:right}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+.wahl button{min-height:46px;padding:9px 20px;border-radius:12px;border:1px solid #a99c8b;background:#fff;font:600 16px Inter,system-ui,sans-serif;color:var(--tinte);cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+details{background:#fff;border:1px solid var(--linie);border-radius:14px;margin:0 0 12px}
+summary{cursor:pointer;padding:15px 16px;font-weight:650;min-height:50px}
+details>div{padding:0 16px 16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;background:var(--hell);border-radius:10px;padding:14px;font:14px/1.55 Inter,system-ui,sans-serif;max-height:240px;overflow:auto}
+details .knopf,.voll{width:100%}
+.bild{max-width:270px;margin:0 auto;width:100%}.bild img{width:100%;border-radius:14px}
+.schritt{display:grid;gap:26px}
+.datei{position:relative;display:block}.datei input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.datei .knopf{width:100%}.datei:focus-within .knopf{outline:3px solid #1f4d3a;outline-offset:3px}
+.zeiten{list-style:none;padding:0;max-width:none}.zeiten li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid #0002;margin:0}
+.pruef{list-style:none;padding:0;max-width:none;margin:0}.pruef li{margin:0}
+.pruef label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linie);cursor:pointer}
+.pruef input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ziegel)}.pruef b{display:block}
+.kurs{background:var(--braun);color:#fdf6ea}.kurs .klein{color:#e2cdbd}.kurs .knopf{background:#fffdf8;color:#3a160b}.kurs :focus-visible{outline-color:#fffdf8}
+#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:12px 20px;border-radius:12px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}#info.an{opacity:1}
+@media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:50px}.schritt{grid-template-columns:1.6fr .7fr;gap:52px;align-items:start}.bild{margin:0}.oben{grid-template-columns:1.2fr .8fr;align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#info{transition:none}}
+
+.kopf{background:var(--braun);color:#fffdf8;position:relative;padding-bottom:0}
+.kopf h1{font:italic 400 clamp(44px,12.5vw,104px)/.98 Serif1,serif;margin:0 0 18px;letter-spacing:-.01em}
+.kopf .klein{color:#e2cdbd}.kopf .knopf{background:#fffdf8;color:#3a160b}.kopf :focus-visible{outline-color:#fffdf8}
+.tropf{display:block;width:100%;height:clamp(54px,9vw,110px);margin-top:26px;transform:scaleY(-1)}
+.streifen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0;padding:0;list-style:none;max-width:none}
+.streifen li{margin:0;font-size:14px;line-height:1.35}.streifen img{width:100%;border-radius:10px;margin-bottom:6px}
+@media(min-width:820px){.streifen{grid-template-columns:repeat(6,1fr);gap:14px}}
+</style>
+</head>
+<body>
+<header class="band kopf"><div class="in zwei oben">
+<div>
+<h1>„War doch nur Spass.“</h1>
+<p>Bis die Katze zum Hammer greift. Hier baust du das Video aus meinem Reel mit deinem eigenen Gesicht und deiner eigenen Katze.</p>
+<p>Du machst zehn Bilder und daraus ein Video von 10 Sekunden. Die Prompts sind fertig, du kopierst sie nur.</p>
+<p><a class="knopf" href="#bilder">Mit dem ersten Bild anfangen</a></p>
+<p class="klein">Alle Bilder und das Video auf dieser Seite sind KI-generiert. Der echten Katze geht es gut.</p>
+</div>
+<div class="film"><video src="milch.mp4" poster="poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Das fertige Video: Eine Frau tunkt ihre Katze in die Milch und lacht. Die Katze zerschlägt ihr Handy mit einem Hammer und schüttet ihr die Milch ins Gesicht"></video></div>
+</div>
+<svg class="tropf" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" style="width:100vw;margin-left:calc(50% - 50vw)"><path fill="#fffdf8" d="M0 0H1200V38C1160 38 1150 60 1128 60S1096 34 1060 34 1022 96 996 96 962 40 920 40 880 66 852 66 810 30 760 30 716 104 688 104 650 36 600 36 556 72 528 72 486 32 440 32 398 90 370 90 336 38 290 38 250 62 222 62 184 30 140 30 102 80 76 80 40 38 0 38Z"/></svg>
+</header>
+
+<section class="band"><div class="in">
+<h2>So läuft die Geschichte</h2>
+<p>Jeder wichtige Moment bekommt ein eigenes Bild. Darum hält sich das Video an deinen Ablauf und erfindet nichts dazu.</p>
+<ul class="streifen">
+<li><img src="b01.jpg" alt="Bild 1: Die Katze trinkt, die Frau schaut zu" width="360" height="640"><b>Bild 1.</b> Alles ruhig</li>
+<li><img src="b03.jpg" alt="Bild 3: Die Katze schaut beleidigt, Milch tropft vom Kinn" width="360" height="640"><b>Bild 3.</b> Der Blick</li>
+<li><img src="b05.jpg" alt="Bild 5: Die Katze hebt den Hammer, die Frau lacht" width="360" height="640"><b>Bild 5.</b> Der Hammer</li>
+<li><img src="b07.jpg" alt="Bild 7: Das Handy ist kaputt, die Frau ist erschrocken" width="360" height="640"><b>Bild 7.</b> Der Schreck</li>
+<li><img src="b09.jpg" alt="Bild 9: Die Milch fliegt" width="360" height="640"><b>Bild 9.</b> Die Milch</li>
+<li><img src="b10.jpg" alt="Bild 10: Die Frau ist voller Milch, die Katze schaut sie ruhig an" width="360" height="640"><b>Bild 10.</b> Quitt</li>
+</ul>
+</div></section>
+
+<section class="band sand"><div class="in zwei">
+<div>
+<h2>Leg dir das bereit</h2>
+<ul>
+<li><b>Dein Gesicht von vorne.</b> Tageslicht, kein Filter.</li>
+<li><b>Dein Gesicht von der Seite.</b> Gleicher Tag, gleiches Licht.</li>
+<li><b>Deine Katze.</b> Ein klares Foto, am besten von vorne. Ich habe drei Fotos von Balu nebeneinandergelegt.</li>
+<li><b>Ein Oberteil als Foto.</b> Nimm etwas Dunkles, sonst sieht man die Milch nicht.</li>
+</ul>
+<p class="klein">Nimm nur Fotos von dir selbst. Trag auf dem Foto keinen Schmuck, den du im Video nicht willst. Die KI hält sich mehr an das Bild als an den Text.</p>
+</div>
+<div>
+<h2>Das kostet es</h2>
+<dl>
+<div><dt>Zehn Bilder<span>Google Flow mit Nano Banana, bei mir mit Google-Abo 0 Punkte</span></dt><dd>0 Punkte</dd></div>
+<div><dt>Ein Video<span>Muse Video 2.0 auf Higgsfield, 10 Sekunden, 720p</span></dt><dd>10 Credits</dd></div>
+<div><dt>Kleinster Plan bei Higgsfield<span>270 Credits im Monat</span></dt><dd>19 $</dd></div>
+</dl>
+<p class="klein">Stand Ende Dezember 2026. Preise ändern sich oft. Schau vor dem Kauf nach, ob Muse in deinem Plan enthalten ist.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Trägst du eine Brille?</h2>
+<p>Dann passen sich deine Prompts an.</p>
+<div class="reihe wahl" role="group" aria-label="Brille"><button type="button" data-v="">Nein</button><button type="button" data-v="1">Ja</button></div>
+</div></section>
+
+<section class="band putz" id="bilder"><div class="in schritt">
+<div>
+<h2>1. Die zehn Bilder</h2>
+<p>Öffne <a href="https://flow.google.com" target="_blank" rel="noopener">Google Flow</a>, wähle Bild und stell das Format <b>9:16</b> ein. Mach die Bilder der Reihe nach. Ab Bild 2 lädst du immer dein letztes fertiges Bild zuerst hoch, so bleiben Tisch, Licht und Gesicht gleich.</p>
+<div id="pb"></div>
+</div>
+<div class="bild"><img src="b05.jpg" alt="Mein Bild 5: Die Katze hebt den Hammer mit beiden Pfoten, die Frau lacht mit verschränkten Armen" width="360" height="640"></div>
+</div></section>
+
+<section class="band sand"><div class="in zwei">
+<div>
+<h2>2. Das Video</h2>
+<ol>
+<li>Öffne <a href="https://higgsfield.ai" target="_blank" rel="noopener">Higgsfield</a>, geh auf Video und wähle <b>Muse Video 2.0</b>.</li>
+<li>Lade zwölf Referenzbilder hoch, genau in dieser Reihenfolge: <b>Bild 1, Gesicht vorne, Katze, dann Bild 2 bis Bild 10.</b></li>
+<li>Stell ein: <b>10 Sekunden, 9:16, mit Ton.</b></li>
+<li>Füg den Prompt ein und schau auf die Credits. Dann erst starten.</li>
+</ol>
+<div id="pv"></div>
+<p>Danach setzt du „KI-generiert“ klein in die Ecke, zum Beispiel in CapCut.</p>
+</div>
+<div>
+<h3>Das passiert im Video</h3>
+<ul class="zeiten">
+<li><b>0&nbsp;bis&nbsp;1,7&nbsp;s</b><span>Die Katze trinkt. Du tunkst sie in die Milch.</span></li>
+<li><b>1,7&nbsp;bis&nbsp;3,4&nbsp;s</b><span>Sie schaut dich an. Nur ein Blick.</span></li>
+<li><b>3,4&nbsp;bis&nbsp;5&nbsp;s</b><span>Du lachst laut. Sie holt den Hammer.</span></li>
+<li><b>5&nbsp;bis&nbsp;7,3&nbsp;s</b><span>Das Handy ist kaputt. Du lachst nicht mehr.</span></li>
+<li><b>7,3&nbsp;bis&nbsp;8,7&nbsp;s</b><span>Sie nimmt die Schüssel. Die Milch fliegt.</span></li>
+<li><b>8,7&nbsp;bis&nbsp;10&nbsp;s</b><span>Stille. Ihr seid quitt.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schau genau hin, bevor du postest</h2>
+<ul class="pruef" id="pf"></ul>
+</div></section>
+
+<section class="band kurs"><div class="in zwei">
+<div>
+<h2>Du willst mehr als ein Video nachbauen?</h2>
+<p>Dann schau dir SAIP 2.0 an, den KI-Kurs von Zoé. Darin geht es um deinen eigenen KI-Avatar, Bilder, Videos und wie du damit sichtbar wirst. Ich habe den Kurs selbst.</p>
+<p><a class="knopf" href="https://zoekicontentcreator.mytentary.com/p/wlNYD0?aref=102908" target="_blank" rel="noopener sponsored">SAIP 2.0 anschauen (249 €)</a></p>
+<p class="klein">Werbung · Affiliate-Link: Kaufst du darüber, bekomme ich eine Provision. Für dich bleibt der Preis gleich. Preis Stand 29. Dezember 2026.</p>
+</div>
+<div>
+<h2>Zeig mir deine Katze</h2>
+<p>Hängst du irgendwo fest? Schreib mir auf Instagram. Und wenn dein Video fertig ist, markier mich.</p>
+<p><a href="https://www.instagram.com/liliyaavramova.ki" target="_blank" rel="noopener">@liliyaavramova.ki</a><br><a href="https://www.liliyaavramova.com" target="_blank" rel="noopener">liliyaavramova.com</a></p>
+</div>
+</div></section>
+<div id="info" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let st={};try{st=JSON.parse(localStorage.getItem('milch')||'{}')||{}}catch(e){}
+const merk=()=>{try{localStorage.setItem('milch',JSON.stringify(st))}catch(e){}};
+const melde=t=>{const i=$('info');i.textContent=t;i.classList.add('an');clearTimeout(melde.t);melde.t=setTimeout(()=>i.classList.remove('an'),2200)};
+const br=()=>st.b?', same glasses':', no glasses';
+const E1=()=>`Candid real photograph, vertical 9:16, taken with a phone on a tripod, natural daylight, true colours, slight grain, everything in focus, nothing polished. A woman and her cat sit side by side at a dark, glossy wooden table at home. Behind them a plain warm beige wall, a slanted roof window with white blinds at the top left and two dark wooden chairs. The camera looks at them from the front, slightly from above; the table fills the lower third of the picture. The upper third is only wall and window. AT THE RIGHT: the woman. Use images 1 and 2 for her face: same age, same skin, same hair${br()}. Not younger, not smoothed. She wears the top from image 4, no jewelry. Forearms on the table, hands together, she looks down at the cat with a small closed-mouth smile. AT THE LEFT, right next to her: the cat from image 3, same fur and same colour, sitting on a chair, front paws at the table edge, head bent down, drinking milk from a white bowl. ON THE TABLE: exactly one white bowl full of milk in front of the cat, exactly one claw hammer with a wooden handle at the front left corner, exactly one black phone lying flat, screen up, to the right of the bowl. The table is clean and dry. One woman, one cat, five fingers on each hand. No text.`;
+const W=t=>()=>`Image 1 is the photograph. Same photograph a moment later in the same gentle family comedy: same room, same light, same camera position, same framing and zoom, same woman, same face${br()}, same clothes, same cat, same table. Use image 2 only to keep her face exact and image 3 only for the cat. Everything that is not mentioned stays exactly as in image 1. Change only this: ${typeof t=='function'?t():t} One woman, one cat, one bowl, one hammer, one phone. Five fingers on each hand, no jewelry. Candid real photograph, true colours, slight grain, everything in focus. No text.`;
+const hoch=n=>`dein fertiges Bild ${n}, Gesicht vorne, Katze`;
+const B=[
+['Bild 1: Alles ruhig','Gesicht vorne, Gesicht Seite, Katze, Oberteil',E1],
+['Bild 2: Der Spass',hoch(1),W("as a playful prank her near hand rests on top of the cat's head and the cat's face dips into the milk. Milk splashes over the rim and makes a white star-shaped puddle on the table under the bowl, a few white drops land on the phone. Her other hand stays on the table. She looks down at the cat with a cheeky closed-mouth smile.")],
+['Bild 3: Der Blick',hoch(2),W("the cat sits upright again behind the bowl, its chin wet, one thin thread of milk drips from the chin into the bowl. It stares at her, offended. Both her hands lie on the table again, she grins with closed lips. The puddle and the drops stay.")],
+['Bild 4: Du lachst',hoch(3),W("the woman leans back with crossed arms and laughs out loud, a natural open laugh with natural teeth, head slightly back. The cat sits still and looks down grimly.")],
+['Bild 5: Der Hammer',hoch(4),W("the cat stands up on its hind legs behind the table and holds the hammer upright above its head with both front paws. The hammer is no longer on the table. The woman still laughs with crossed arms and looks at the cat.")],
+['Bild 6: Der Schlag',hoch(5),W("the cat has swung the hammer down with both paws, the hammer head hits the phone. The phone screen is shattered with bright white cracks, a few small black splinters jump up. The bowl of milk is untouched. The woman still smiles with crossed arms, she has not understood it yet.")],
+['Bild 7: Der Schreck',hoch(6),W("the cat lifts the hammer again with both paws. Small black splinters lie on the table around the broken phone. The woman is frozen in comic shock: eyes very wide, eyebrows high, mouth open in a small round O, arms no longer crossed, hands on the table.")],
+['Bild 8: Die Schüssel',hoch(7),W("the hammer lies on the table again at the front left corner. The cat holds the full white bowl of milk with both front paws, slightly lifted, and turns its head to look at the woman. She is still frozen in the same comic shock.")],
+['Bild 9: Die Milch fliegt',hoch(8),W(()=>`the cat stretches up and throws the milk out of the bowl. One big white splash of milk hits the woman and flies out to all sides, her eyes are closed behind the splash${st.b?', her glasses stay on':''}. Hammer, broken phone and splinters stay where they are.`)],
+['Bild 10: Quitt',hoch(9),W("the splash is over. The cat has put the empty bowl down on the puddle, both front paws on the rim, and looks at her calmly from the side. The front of her top is soaked with milk, only a few thin drops run down her face, her hair is wet. She stares straight into the camera, eyes wide open, mouth open in a small round O. Hammer, broken phone and splinters stay where they are.")]];
+const VIDEO=`@image1 = first frame. @image2 = her face. @image3 = the cat. @image4 to @image12 = key moments of the same shot, in time order.
+Start the video exactly on @image1. One single continuous take, no cuts. [Camera locked on a tripod, same framing as @image1 the whole time, no zoom, no pan.] Vertical phone video, natural daylight.
+Exactly one woman at the right (face of @image2), exactly one cat at the left (@image3), exactly one white bowl, one hammer, one phone from @image1.
+
+[0-0.7s] The cat laps milk from the white bowl. The woman watches, lips closed, and lifts her hand over the cat's head. Hammer and phone lie on the table as in @image1.
+[0.7-1.7s] As in @image4: she playfully dips the cat's face into the milk of the same bowl. Milk splashes over the rim and makes a white star-shaped puddle under the bowl that stays until the end.
+[1.7-3.4s] As in @image5: she lets go, the cat sits up, milk drips from its chin, it slowly turns its head and stares at her. She grins with closed lips, her hands stay on the table.
+[3.4-4.3s] As in @image6: she leans back, crosses her arms and laughs out loud. The cat puts one paw on the same hammer.
+[4.3-5.0s] As in @image7: the cat stands up and lifts the same hammer above its head with both front paws. She still laughs.
+[5.0-5.3s] As in @image8: at 5.2s the hammer smashes the same phone, the screen shatters. Her laugh stops.
+[5.3-6.8s] As in @image9: three more fast hits on the same phone at 5.7s, 6.2s and 6.7s, splinters jump over the table. Her arms open, she is frozen in shock, eyes wide, mouth open.
+[6.8-7.3s] The cat quickly lays the same hammer down at the front left, where it was in @image1.
+[7.3-8.1s] As in @image10: the cat takes the same white bowl with both paws, lifts it and looks at her. She does not move.
+[8.1-8.7s] As in @image11: the cat throws all the milk from the same bowl into her face, one big splash.
+[8.7-10s] The cat lowers the empty bowl. It puts the bowl back on the puddle. Milk drips down her face and her top, she opens her eyes wide, both hold still. The video ends exactly on @image12.
+
+The woman and the cat are visible in every second. Fast comic pace, do not stretch any moment, the final picture must be reached at 9 seconds. The broken phone, the splinters and the puddle stay where they are. No new objects.
+Sound: lapping, a wet splash, her loud laugh from 3.4s to 4.8s, four hard hammer hits on glass, the hammer put down, a big milk splash, then only dripping. No speech, no dialogue, nobody says a word, no music.
+No text, no subtitles, no second cat, no second hammer, no extra people, no jewelry.`;
+const V=[['Prompt fürs Video','Bild 1, Gesicht vorne, Katze, dann Bild 2 bis Bild 10',()=>VIDEO]];
+const listen={pb:B,pv:V};
+function bau(){for(const [id,l] of Object.entries(listen))$(id).innerHTML=l.map(([t,h],i)=>`<details${i?'':' open'}><summary>${t}</summary><div><p><b>Hochladen, in dieser Reihenfolge:</b> ${h}.</p><pre id="${id}${i}" tabindex="0"></pre><button class="knopf" type="button" data-k="${id}${i}">Prompt kopieren</button></div></details>`).join('')}
+function text(){for(const [id,l] of Object.entries(listen))l.forEach(([,,f],i)=>$(id+i).textContent=f());document.querySelectorAll('.wahl button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===(st.b||'')))}
+bau();text();
+document.querySelector('.wahl').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;st.b=q.dataset.v;text();merk()});
+document.addEventListener('click',async e=>{const q=e.target.closest('[data-k]');if(!q)return;const p=$(q.dataset.k);try{await navigator.clipboard.writeText(p.textContent);melde('Kopiert')}catch(_){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}melde(ok?'Kopiert':'Text ist markiert, jetzt kopieren')}});
+$('pf').innerHTML=[['Dein Gesicht','Leg ein echtes Foto daneben. Stimmen Augen, Nase und Alter? Wenn nicht, mach das Bild neu, bevor du Credits ausgibst.'],['Deine Zähne','Beim Lachen in Bild 4 bis 6 ganz nah hinschauen. Dort sieht KI schnell falsch aus.'],['Alles nur einmal','Eine Katze, eine Schüssel, ein Hammer, ein Handy. In jedem Bild nachzählen.'],['Die Pfütze','Sie muss ab Bild 2 am selben Platz bleiben.'],['Die Schläge','Im Prompt stehen vier, bei mir sind es im Video drei geworden. Entscheide selbst, ob dich das stört.'],['Die Milch am Schluss','Viel auf den Pulli, wenig ins Gesicht. So bleibt es lustig.'],['„KI-generiert“ steht drauf','Klein in der Ecke reicht. Deine Leute sollen wissen, was sie sehen.']].map(([a,t],i)=>`<li><label><input type="checkbox" id="h${i}"><span><b>${a}</b>${t}</span></label></li>`).join('');
+(Array.isArray(st.h)?st.h:[]).forEach((v,i)=>{if($('h'+i))$('h'+i).checked=v===true});
+$('pf').addEventListener('change',()=>{st.h=[...document.querySelectorAll('#pf input')].map(q=>q.checked);merk()});
+}
+</script>
+</body>
+</html>
