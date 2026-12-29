@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vom Keller ins Inserat mit ChatGPT</title>
+<meta name="description" content="Drei Prompts, mit denen ChatGPT für dich Preise sucht, Inserate schreibt und das Einstellen vorbereitet. Mit Beispielen in Euro.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Vom Keller ins Inserat mit ChatGPT">
+<meta property="og:description" content="Drei Prompts, mit denen ChatGPT für dich Preise sucht, Inserate schreibt und das Einstellen vorbereitet.">
+<meta property="og:image" content="https://avramovaliliya-ui.github.io/mein-erstes-projekt/inserat/titel.jpg">
+<style>
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--creme:#fdf8ee;--sand:#f5ead6;--tinte:#2a1b12;--gold:#8a6029;--linie:#d9b877;--punkt:#d9b877}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(#fdf8ee,#f3e6cf);color:var(--tinte);font:500 16.5px/1.55 Montserrat,system-ui,sans-serif;overflow-wrap:break-word}
+main,footer{max-width:660px;margin:auto;padding:0 20px}
+h1{font-size:clamp(37px,10.6vw,60px);line-height:1.04;letter-spacing:-.02em;font-weight:850;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(27px,7.4vw,36px);line-height:1.12;letter-spacing:-.015em;font-weight:850;margin:0 0 16px}
+h1 span,h2 span{color:var(--gold)}
+h3{font-size:16.5px;margin:0 0 2px;font-weight:750}
+p{margin:0 0 12px}b{font-weight:750}
+section{padding:30px 0 22px;scroll-margin-top:8px}
+.start{padding:34px 0 0}
+.start .knopf{margin-top:8px}
+.bild{display:block;width:100%;height:auto;border-radius:22px;margin-top:26px}
+.klein{font-size:14px;line-height:1.5}
+.knopf{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:13px 20px;border:0;border-radius:27px;background:var(--tinte);color:#fff;font:750 17px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.knopf:active{background:#4a3221}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.karte{border:1.5px solid var(--linie);border-radius:22px;background:#fffefa;padding:20px;margin:0 0 16px}
+.karte.sand{background:var(--sand)}
+.karte>:last-child{margin-bottom:0}
+.titelchen{color:var(--gold);font-weight:750;font-size:15px;margin-bottom:10px}
+.marke{display:inline-block;background:var(--tinte);color:#fff;border-radius:20px;padding:6px 14px;font-weight:750;font-size:14px;margin-bottom:14px}
+.ptext{margin-bottom:18px;user-select:text;-webkit-user-select:text}
+ol{list-style:none;padding:0;margin:0}
+ol li{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-top:1px solid #ead9b8}
+ol li:first-child{border:0;padding-top:0}ol li:last-child{padding-bottom:0}
+ol .z{width:38px;height:38px;border-radius:50%;background:var(--punkt);display:grid;place-items:center;font-weight:850}
+ol p{margin:0}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 0;border-top:1px solid var(--linie);text-align:left;font-weight:500;vertical-align:middle}
+tr:first-child>*{border:0}
+td:first-child{width:66px}td:first-child img{display:block;width:50px;height:44px;object-fit:contain}
+td:last-child{text-align:right;font-weight:750;color:var(--gold);white-space:nowrap}
+.inserat{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:start}
+.inserat img{width:100%;height:auto;border-radius:14px;display:block}
+.inserat p{margin:0 0 4px;font-size:15px}
+.preis{color:var(--gold);font-weight:750}
+.ende{background:var(--tinte);color:#fff;border-radius:22px;padding:22px;margin:8px 0 30px}
+.ende p{margin:0 0 16px}.ende p b{display:block;font-size:20px;line-height:1.3}
+.ende a:not(.knopf){color:#f0cd8b;font-weight:750;display:inline-block;padding:4px 0}
+.ende .knopf{background:#f0cd8b;color:var(--tinte)}
+footer{padding-bottom:36px;color:#5d4837}
+footer a{color:inherit}
+#info{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinte);color:#fff;border:1.5px solid var(--punkt);padding:12px 20px;border-radius:26px;font-weight:750;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#info.an{opacity:1}
+@media(max-width:380px){.inserat{grid-template-columns:1fr}.inserat img{max-width:190px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#info{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="start">
+<h1>Vom Keller ins Inserat <span>mit ChatGPT</span></h1>
+<p>Drei Prompts, mit denen ChatGPT für dich Preise sucht, Inserate schreibt und das Einstellen vorbereitet. Mit Beispielen in Euro.</p>
+<a class="knopf" href="INSERAT_Anleitung.pdf">Anleitung holen</a>
+<img class="bild" src="titel.jpg" width="1080" height="1330" alt="Liliya in der Küche mit einer alten Kamera, einem Radio und einer Tischlampe, vorne sitzt Balu. KI-generiertes Bild.">
+</section>
+
+<section>
+<h2>So gehst <span>du vor</span></h2>
+<div class="karte"><ol>
+<li><span class="z">1</span><div><h3>Fotos machen</h3><p>Jedes Teil einzeln, bei Tageslicht. Fotografier auch Kratzer, Flecken und das Typenschild.</p></div></li>
+<li><span class="z">2</span><div><h3>Preise suchen lassen</h3><p>Lade alle Fotos in einen Chat und schick Prompt 1 dazu.</p></div></li>
+<li><span class="z">3</span><div><h3>Inserate schreiben lassen</h3><p>Bleib im selben Chat und schick Prompt 2.</p></div></li>
+<li><span class="z">4</span><div><h3>Lücken füllen</h3><p>Wo [BITTE ERGÄNZEN] steht, fehlt etwas, das nur du weißt. Zum Beispiel, ob das Radio noch läuft.</p></div></li>
+<li><span class="z">5</span><div><h3>Online stellen</h3><p>Kopier die Texte selbst hinein, oder lass sie mit Prompt 3 vorbereiten.</p></div></li>
+</ol></div>
+<div class="karte sand">
+<p class="titelchen">Das brauchst du</p>
+<p><b>Prompt 1 und 2:</b> ChatGPT mit Foto-Upload und Internetsuche. In der Gratis-Version kannst du an ein Limit stoßen.</p>
+<p><b>Prompt 3:</b> einen bezahlten Tarif mit eigenem Browser, zum Beispiel Plus für 20 Dollar im Monat (Stand Dezember 2026).</p>
+</div>
+</section>
+
+<section id="prompt1">
+<h2>Prompt 1: <span>Preise</span></h2>
+<div class="karte prompt"><p class="marke">Zum Kopieren</p><p class="ptext" id="p1">Schau dir jedes Teil auf den Fotos genau an und sag mir, was es ist. Such dann im Internet nach aktuellen Gebrauchtpreisen in Deutschland und sag mir für jedes Teil in Euro, was ich realistisch dafür bekomme. Gib mir eine kurze Tabelle: Teil, Zustand auf dem Foto, realistischer Preis, Startpreis für das Inserat. Schreib dazu, wo du die Preise gefunden hast. Wenn du etwas nicht sicher erkennst, frag mich, statt zu raten.</p><button class="knopf" type="button" data-kopie="p1">Prompt 1 kopieren</button></div>
+<div class="karte sand">
+<p class="titelchen">Das kam bei meinem Test heraus (Beispielfotos)</p>
+<table>
+<tr><td><img src="kamera.webp" alt=""></td><th scope="row">Analoge Kamera</th><td>15–30 €</td></tr>
+<tr><td><img src="radio.webp" alt=""></td><th scope="row">Radio</th><td>10–20 €</td></tr>
+<tr><td><img src="lampe.webp" alt=""></td><th scope="row">Tischlampe</th><td>10–15 €</td></tr>
+<tr><td><img src="sessel.webp" alt=""></td><th scope="row">Sessel</th><td>30–60 €</td></tr>
+</table>
+</div>
+<p><b>Du wohnst in Österreich oder der Schweiz?</b> Tausch Land und Währung im Prompt aus.</p>
+<p><b>Gut zu wissen:</b> Das sind Schätzungen. Klick die Quellen an. Mit bekannter Marke kann dein Teil mehr wert sein.</p>
+</section>
+
+<section id="prompt2">
+<h2>Prompt 2: <span>Inserate</span></h2>
+<div class="karte prompt"><p class="marke">Im selben Chat</p><p class="ptext" id="p2">Mach mir jetzt für jedes Teil ein fertiges Inserat, das sich gut verkauft: Titel mit höchstens 60 Zeichen, Beschreibung in 4 bis 6 kurzen Sätzen, Zustand, Preis und Abholung oder Versand. Nenne die Gebrauchsspuren ehrlich und erfinde keine Marke und keine Funktion, die du nicht kennst. Wo du etwas von mir brauchst, schreib [BITTE ERGÄNZEN]. Schreib jedes Inserat so, dass ich es einzeln kopieren kann.</p><button class="knopf" type="button" data-kopie="p2">Prompt 2 kopieren</button></div>
+<div class="karte sand">
+<p class="titelchen">So sah mein Inserat aus (Auszug)</p>
+<div class="inserat"><img src="kamera-inserat.jpg" width="640" height="637" alt="Alte Spiegelreflexkamera in brauner Ledertasche">
+<div><p><b>Vintage Spiegelreflexkamera mit brauner Ledertasche</b></p><p>Klassische analoge Kamera mit viel nostalgischem Charme. Die Kamera hat sichtbare Gebrauchsspuren.</p><p>Funktion: [BITTE ERGÄNZEN]</p><p class="preis">Preis: 39 € VB</p></div></div>
+</div>
+<p><b>Vor dem Veröffentlichen:</b> Lies jeden Text einmal durch. Schau auch die Fotos an: Liegt da ein Brief mit deiner Adresse, oder spiegelt sich jemand?</p>
+</section>
+
+<section id="prompt3">
+<h2>Prompt 3: <span>Vorbereiten</span></h2>
+<p>Für diesen Prompt brauchst du einen bezahlten Tarif. Ich habe ihn nur bis zur Anmeldung getestet.</p>
+<div class="karte prompt"><p class="marke">Im selben Chat, mit bezahltem Tarif</p><p class="ptext" id="p3">Öffne jetzt deinen Browser, geh auf [DEINE PLATTFORM] und bereite alle Inserate für mich als Entwurf vor, mit Fotos, Titel, Text und Preis. Sag mir Bescheid, wenn ich mich anmelden muss. Veröffentliche nichts und bezahl nichts. Zeig mir am Ende jeden Entwurf, ich gebe ihn selbst frei. Wenn die Plattform das nicht erlaubt, sag es mir ehrlich und gib mir die Texte zum Kopieren.</p><button class="knopf" type="button" data-kopie="p3">Prompt 3 kopieren</button></div>
+<div class="karte sand">
+<p class="titelchen">Ehrlich gesagt</p>
+<p><b>Mein Test:</b> ChatGPT hat die Plattform geöffnet und dann auf meine Anmeldung gewartet. Weiter habe ich es nicht getestet.</p>
+<p><b>Regeln prüfen:</b> Manche Plattformen verbieten automatische Zugriffe, und dein Konto kann gesperrt werden. Schau zuerst in die Nutzungsbedingungen.</p>
+<p><b>Mein Rat:</b> Füg Titel, Text und Preis lieber von Hand ein.</p>
+</div>
+<p><b>Dein Passwort</b> gehört nie in den Chat. Schickt dir jemand einen Link zum Bezahlen, lass ihn zu.</p>
+</section>
+
+<div class="ende">
+<p><b>Was verkaufst du als Erstes?</b><a href="https://www.instagram.com/liliyaavramova.ki" rel="noopener">Schreib es mir: @liliyaavramova.ki</a></p>
+<a class="knopf" href="INSERAT_Anleitung.pdf">Anleitung holen</a>
+</div>
+</main>
+<footer class="klein"><p>Bilder KI-generiert. <a href="https://www.liliyaavramova.com" rel="noopener">liliyaavramova.com</a></p></footer>
+<div id="info" role="status" aria-live="polite"></div>
+<script>
+{
+const info=document.getElementById('info');let uhr;
+const melde=t=>{info.textContent=t;info.classList.add('an');clearTimeout(uhr);uhr=setTimeout(()=>info.classList.remove('an'),2600)};
+document.querySelectorAll('[data-kopie]').forEach(k=>{const name=k.textContent;k.addEventListener('click',async()=>{
+ const p=document.getElementById(k.dataset.kopie);let ok=false;
+ try{await navigator.clipboard.writeText(p.textContent);ok=true}catch(e){
+  const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);
+  try{ok=document.execCommand('copy')}catch(_){}
+ }
+ melde(ok?'Kopiert. Jetzt in ChatGPT einfügen.':'Der Text ist markiert. Halte ihn gedrückt und tippe auf Kopieren.');
+ if(ok){k.textContent='Kopiert ✓';setTimeout(()=>k.textContent=name,2600)}
+})});
+}
+</script>
+</body>
+</html>
