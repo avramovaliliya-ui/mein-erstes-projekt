@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 leuchtet an deiner Wand</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(inter-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}
+@font-face{font-family:Serif1;src:url(serif.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:light;--putz:#d8d0c3;--sand:#ece5da;--hell:#faf7f2;--tinte:#1d1713;--grau:#5b5148;--linie:#d5cabb;--ziegel:#6d1a2b;--braun:#6d1a2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hell);color:var(--tinte);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,72px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.sand{background:var(--sand)}.putz{background:var(--putz)}
+h1{margin:0;font-size:inherit}
+h2{font-size:clamp(26px,5vw,37px);line-height:1.14;letter-spacing:-.02em;margin:0 0 12px;font-weight:760}
+h3{font-size:19px;margin:0 0 6px;line-height:1.35}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%;height:auto}
+.zwei{display:grid;gap:28px}
+.film{border-radius:18px;overflow:hidden;max-width:320px;margin:0 auto;width:100%;background:#333}
+.film video{width:100%}
+.klein{font-size:14.5px;color:var(--grau)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:0;border-radius:12px;background:var(--ziegel);color:#fff;font:650 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.knopf.leise{background:#fff;color:var(--tinte);border:1px solid #a99c8b}
+.knopf:disabled{background:#cbbfb0;color:#5d544b;cursor:default}
+:focus-visible{outline:3px solid #8a5a10;outline-offset:3px}
+ul,ol{padding-left:22px;margin:0 0 16px;max-width:64ch}li{margin-bottom:8px}
+dl{margin:0}dl div{display:grid;grid-template-columns:1fr auto;gap:14px;padding:13px 0;border-top:1px solid #0002}
+dt{font-weight:600}dt span{display:block;font-weight:400;font-size:15px;color:var(--grau)}dd{margin:0;font-weight:700;text-align:right}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+.wahl button{min-height:46px;padding:9px 20px;border-radius:12px;border:1px solid #a99c8b;background:#fff;font:600 16px Inter,system-ui,sans-serif;color:var(--tinte);cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+details{background:#fff;border:1px solid var(--linie);border-radius:14px;margin:0 0 12px}
+summary{cursor:pointer;padding:15px 16px;font-weight:650;min-height:50px}
+details>div{padding:0 16px 16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;background:var(--hell);border-radius:10px;padding:14px;font:14px/1.55 Inter,system-ui,sans-serif;max-height:240px;overflow:auto}
+details .knopf,.voll{width:100%}
+.bild{max-width:270px;margin:0 auto;width:100%}.bild img{width:100%;border-radius:14px}
+.schritt{display:grid;gap:26px}
+.datei{position:relative;display:block}.datei input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.datei .knopf{width:100%}.datei:focus-within .knopf{outline:3px solid #8a5a10;outline-offset:3px}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#c{width:100%;max-width:270px;margin:0 auto;border-radius:14px}
+.zeiten{list-style:none;padding:0;max-width:none}.zeiten li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid #0002;margin:0}
+.pruef{list-style:none;padding:0;max-width:none;margin:0}.pruef li{margin:0}
+.pruef label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linie);cursor:pointer}
+.pruef input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ziegel)}.pruef b{display:block}
+.kurs{background:#2a1512;color:#f6efe2}.kurs .klein{color:#ddcfc2}.kurs .knopf{background:#f1d9ae;color:#22180b}.kurs :focus-visible{outline-color:#f1d9ae}
+#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:12px 20px;border-radius:12px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}#info.an{opacity:1}
+@media(min-width:820px){.zwei{grid-template-columns:1fr 1fr;gap:50px}.schritt{grid-template-columns:1.6fr .7fr;gap:52px;align-items:start}.bild{margin:0}.oben{grid-template-columns:1.2fr .8fr;align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#info{transition:none}}
+
+.buehne{position:relative;background:#e4ddd1;color:var(--tinte);transition:background .9s,color .9s}
+.buehne.an{background:#1a100b;color:#fbeed8}
+.buehne .in{display:grid;gap:26px;align-items:center}
+.buehne h1{font:italic 400 clamp(46px,12vw,104px)/.94 Serif1,serif;letter-spacing:-.01em;margin:0 0 18px}
+.buehne p{font-size:18px}
+.wand{position:relative;max-width:400px;width:100%;margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden}
+.wand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wand img+img{opacity:0;transition:opacity .9s}.an .wand img+img{opacity:1}
+.wand span{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;font-size:12.5px;padding:3px 8px;border-radius:6px}
+.schalter{display:inline-flex;align-items:center;gap:14px;border:0;background:none;color:inherit;font:650 18px Inter,system-ui,sans-serif;cursor:pointer;padding:8px 0;min-height:52px}
+.schalter i{width:68px;height:38px;border-radius:20px;background:#8b8072;position:relative;transition:background .4s;flex:none}
+.schalter i:after{content:"";position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:transform .3s,background .4s}
+.an .schalter i{background:#d99a2b}.an .schalter i:after{transform:translateX(30px);background:#fff4d6}
+.an :focus-visible{outline-color:#f3c46a}
+.bilder{display:grid;gap:12px}.bilder details{margin:0}
+.bilder summary{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;padding:10px 14px 10px 10px;list-style:none}
+.bilder summary::-webkit-details-marker{display:none}
+.bilder summary img{width:62px;height:88px;object-fit:cover;border-radius:8px}
+.bilder summary small{display:block;font-weight:400;font-size:14.5px;color:var(--grau)}
+.bilder .zeig{width:180px;border-radius:12px;margin:0 0 14px}
+.folge{counter-reset:n;list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.folge li{margin:0;font-size:14px;line-height:1.35;counter-increment:n}.folge li:before{content:counter(n);font-weight:750;font-size:16px}
+.folge img,.folge b{display:block;width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:8px;margin:2px 0 6px}
+.folge b{background:var(--hell);display:grid;place-items:center;font-size:14px;text-align:center;padding:6px}
+@media(min-width:820px){.buehne .in{grid-template-columns:1.1fr .9fr;gap:60px}.bilder{grid-template-columns:1fr 1fr;align-items:start}}
+@media(prefers-reduced-motion:reduce){.buehne,.wand img+img,.schalter i,.schalter i:after{transition:none}}
+</style>
+</head>
+<body>
+<section class="band buehne" id="bu"><div class="in">
+<div>
+<h1>Mach dein 2027 an.</h1>
+<p>Hier baust du das Video aus meinem Reel mit deinem eigenen Gesicht: Lichterband, Watte, Schmuck, Licht an.</p>
+<button class="schalter" id="sw" type="button" role="switch" aria-checked="false"><i></i><span id="swt">Licht anmachen</span></button>
+<p style="margin-top:18px"><a class="knopf" href="#bilder">Zu den Prompts</a></p>
+</div>
+<div class="wand"><img src="aus.jpg" alt="Die geschmückte Zahl 2027 aus Watte an der Wand, bei Tag" width="720" height="1280"><img src="an.jpg" alt="" width="720" height="1280"><span>KI-generiert</span></div>
+</div></section>
+
+<section class="band"><div class="in zwei oben">
+<div>
+<h2>So wird daraus ein Video</h2>
+<p>Du machst elf Bilder und daraus ein Video von 15 Sekunden. Die Prompts sind fertig, du kopierst sie nur.</p>
+<p>Die Zahl gibt es nicht in echt. Du brauchst weder Watte noch Lichterband, nur drei Fotos von dir.</p>
+<p class="klein">Alle Bilder und das Video auf dieser Seite sind KI-generiert.</p>
+</div>
+<div class="film"><video src="wolke.mp4" poster="b08.jpg" muted loop playsinline controls preload="metadata" aria-label="Das fertige Video: Eine Frau baut die Zahl 2027 aus Lichterband und Watte an die Wand und macht am Abend das Licht an"></video></div>
+</div></section>
+
+<section class="band sand"><div class="in zwei">
+<div>
+<h2>Leg dir das bereit</h2>
+<ul>
+<li><b>Dein Gesicht von vorne.</b> Tageslicht, kein Filter.</li>
+<li><b>Dein Gesicht von der Seite.</b> Gleicher Tag, gleiches Licht.</li>
+<li><b>Ein Foto von dir ganz, von Kopf bis Fuss.</b> Zieh schon an, was du im Video tragen willst. Die KI übernimmt Kleidung und Schuhe von diesem Foto.</li>
+</ul>
+<p class="klein">Nimm nur Fotos von dir selbst. Lade kein Bild einer fremden Frau als Vorlage hoch, sonst mischt sich ihr Körper mit deinem.</p>
+</div>
+<div>
+<h2>Das kostet es</h2>
+<dl>
+<div><dt>Elf Bilder<span>Google Gemini, bei mir mit Google-Abo ohne Aufpreis</span></dt><dd>0 Credits</dd></div>
+<div><dt>Ein Video<span>Muse Video 2.0 auf Higgsfield, 15 Sekunden, 720p</span></dt><dd>15 Credits</dd></div>
+<div><dt>Kleinster Plan bei Higgsfield<span>270 Credits im Monat</span></dt><dd>19 $</dd></div>
+</dl>
+<p class="klein">Stand Ende Dezember 2026. Preise ändern sich oft. Schau vor dem Kauf nach, ob Muse in deinem Plan enthalten ist.</p>
+</div>
+</div></section>
+
+<section class="band" id="bilder"><div class="in">
+<h2>1. Die elf Bilder</h2>
+<p>Öffne <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>. Nimm für jedes Bild einen neuen Chat, lade die genannten Bilder hoch und füg den Prompt ein. Geh der Reihe nach, weil jedes Bild auf einem früheren aufbaut.</p>
+<p>Schreibt Gemini nur einen Text statt ein Bild zu machen? Öffne einen neuen Chat und versuch es noch einmal. Bei mir hat das geholfen.</p>
+<p style="margin-bottom:8px"><b>Trägst du eine Brille?</b></p>
+<div class="reihe wahl" role="group" aria-label="Brille" style="margin-bottom:22px"><button type="button" data-v="">Nein</button><button type="button" data-v="1">Ja</button></div>
+<div class="bilder"><details><summary><img src="b01.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 1: Der Abend, alles leuchtet<small>Die Basis. Alle anderen Bilder entstehen daraus.</small></span></summary><div><img class="zeig" src="b01.jpg" alt="Mein Bild 1: Der Abend, alles leuchtet" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> Gesicht vorne, Gesicht Seite, ganzer Körper.</p><pre id="p1" tabindex="0"></pre><button class="knopf" type="button" data-k="p1">Prompt kopieren</button></div></details><details><summary><img src="b02.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 2: Watte ohne Schmuck<small>Es wird Tag, der Schmuck ist weg.</small></span></summary><div><img class="zeig" src="b02.jpg" alt="Mein Bild 2: Watte ohne Schmuck" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 1.</p><pre id="p2" tabindex="0"></pre><button class="knopf" type="button" data-k="p2">Prompt kopieren</button></div></details><details><summary><img src="b03.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 3: Watte halb fertig<small>Oben Watte, unten erst das Lichterband.</small></span></summary><div><img class="zeig" src="b03.jpg" alt="Mein Bild 3: Watte halb fertig" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 2.</p><pre id="p3" tabindex="0"></pre><button class="knopf" type="button" data-k="p3">Prompt kopieren</button></div></details><details><summary><img src="b04.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 4: Nur das Lichterband<small>Alle vier Zahlen als leuchtende Linie.</small></span></summary><div><img class="zeig" src="b04.jpg" alt="Mein Bild 4: Nur das Lichterband" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 3.</p><pre id="p4" tabindex="0"></pre><button class="knopf" type="button" data-k="p4">Prompt kopieren</button></div></details><details><summary><img src="b05.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 5: Der erste Streifen<small>Damit fängt dein Video an.</small></span></summary><div><img class="zeig" src="b05.jpg" alt="Mein Bild 5: Der erste Streifen" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 4.</p><pre id="p5" tabindex="0"></pre><button class="knopf" type="button" data-k="p5">Prompt kopieren</button></div></details><details><summary><img src="b06.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 6: Schmücken<small>Wieder Tag, mit Schleifen und Kugeln.</small></span></summary><div><img class="zeig" src="b06.jpg" alt="Mein Bild 6: Schmücken" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 1.</p><pre id="p6" tabindex="0"></pre><button class="knopf" type="button" data-k="p6">Prompt kopieren</button></div></details><details><summary><img src="b07.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 7: Der Stern<small>Du stehst auf dem Tritt.</small></span></summary><div><img class="zeig" src="b07.jpg" alt="Mein Bild 7: Der Stern" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 6.</p><pre id="p7" tabindex="0"></pre><button class="knopf" type="button" data-k="p7">Prompt kopieren</button></div></details><details><summary><img src="b08.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 8: Dunkler Abend<small>Damit hört dein Video auf.</small></span></summary><div><img class="zeig" src="b08.jpg" alt="Mein Bild 8: Dunkler Abend" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 1.</p><pre id="p8" tabindex="0"></pre><button class="knopf" type="button" data-k="p8">Prompt kopieren</button></div></details><details><summary><img src="b09.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 9: Licht an<small>Du hockst am Schalter.</small></span></summary><div><img class="zeig" src="b09.jpg" alt="Mein Bild 9: Licht an" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 8.</p><pre id="p9" tabindex="0"></pre><button class="knopf" type="button" data-k="p9">Prompt kopieren</button></div></details><details><summary><img src="b10.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 10: Hände am Lichterband<small>Nahaufnahme.</small></span></summary><div><img class="zeig" src="b10.jpg" alt="Mein Bild 10: Hände am Lichterband" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 2.</p><pre id="p10" tabindex="0"></pre><button class="knopf" type="button" data-k="p10">Prompt kopieren</button></div></details><details><summary><img src="b11.jpg" alt="" width="62" height="88" loading="lazy"><span>Bild 11: Hände in der Watte<small>Nahaufnahme.</small></span></summary><div><img class="zeig" src="b11.jpg" alt="Mein Bild 11: Hände in der Watte" width="360" height="640" loading="lazy"><p><b>Hochladen:</b> dein Bild 2.</p><pre id="p11" tabindex="0"></pre><button class="knopf" type="button" data-k="p11">Prompt kopieren</button></div></details></div>
+<p class="klein" style="margin-top:18px">Alle elf Prompts habe ich so in Gemini ausprobiert, in einem anderen Outfit und mit Brille. Die Fassung ohne Brille habe ich nicht einzeln getestet.</p>
+</div></section>
+
+<section class="band putz"><div class="in">
+<h2>2. Das Video</h2>
+<ol>
+<li>Öffne <a href="https://higgsfield.ai" target="_blank" rel="noopener">Higgsfield</a>, geh auf Video und wähle <b>Muse Video 2.0</b>.</li>
+<li>Lade diese elf Bilder als Referenz hoch, genau in dieser Reihenfolge:</li>
+</ol>
+<ol class="folge"><li><b>Dein Foto</b>Gesicht vorne</li><li><img src="b05.jpg" alt="" width="360" height="640" loading="lazy">Bild 5</li><li><img src="b10.jpg" alt="" width="360" height="640" loading="lazy">Bild 10</li><li><img src="b04.jpg" alt="" width="360" height="640" loading="lazy">Bild 4</li><li><img src="b03.jpg" alt="" width="360" height="640" loading="lazy">Bild 3</li><li><img src="b02.jpg" alt="" width="360" height="640" loading="lazy">Bild 2</li><li><img src="b11.jpg" alt="" width="360" height="640" loading="lazy">Bild 11</li><li><img src="b06.jpg" alt="" width="360" height="640" loading="lazy">Bild 6</li><li><img src="b07.jpg" alt="" width="360" height="640" loading="lazy">Bild 7</li><li><img src="b09.jpg" alt="" width="360" height="640" loading="lazy">Bild 9</li><li><img src="b08.jpg" alt="" width="360" height="640" loading="lazy">Bild 8</li></ol>
+<ol start="3">
+<li>Stell ein: <b>15 Sekunden, 9:16, 720p.</b></li>
+<li>Füg den Prompt ein und schau auf die Credits. Dann erst starten.</li>
+</ol>
+<details open><summary>Prompt fürs Video</summary><div><pre id="pv" tabindex="0"></pre><button class="knopf" type="button" data-k="pv">Prompt kopieren</button></div></details>
+<p>Danach schreibst du in CapCut „KI-generiert“ klein in die Ecke.</p>
+<p class="klein">Bei mir hat Muse eine Einstellung ausgelassen: die, in der ich unten die Watte fülle. Die Linien und der Schmuck sind auch nicht Schritt für Schritt gewachsen.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schau genau hin, bevor du Credits ausgibst</h2>
+<ul class="pruef" id="pf"></ul>
+</div></section>
+
+<section class="band kurs"><div class="in zwei">
+<div>
+<h2>Willst du solche Videos regelmässig machen?</h2>
+<p>Dann schau dir SAIP 2.0 an, das KI-System von Zoé (@zoe.ki.content.creator). Darin geht es um deinen KI-Avatar, um Reels und Sprechvideos, um fertige Prompt-Sammlungen und darum, wie du dir damit online etwas aufbaust. Ich habe den Kurs selbst.</p>
+<p><a class="knopf" href="https://zoekicontentcreator.mytentary.com/saip2-0?aref=102908" target="_blank" rel="noopener sponsored">SAIP anschauen, 249 €</a></p>
+<p class="klein">Werbung · Affiliate-Link: Kaufst du darüber, bekomme ich eine Provision. Für dich bleibt der Preis gleich.</p>
+</div>
+<div>
+<h2>Zeig mir deine Wand</h2>
+<p>Hängst du irgendwo fest? Schreib mir auf Instagram. Und wenn dein Video fertig ist, markier mich.</p>
+<p><a href="https://www.instagram.com/liliyaavramova.ki" target="_blank" rel="noopener">@liliyaavramova.ki</a><br><a href="https://www.liliyaavramova.com" target="_blank" rel="noopener">liliyaavramova.com</a></p>
+</div>
+</div></section>
+<div id="info" role="status" aria-live="polite"></div>
+<script>
+{
+const $=i=>document.getElementById(i),P={"p1": "Create an image, vertical 9:16. Candid real photograph, phone on a tripod at chest height, slightly angled to the wall, everything in focus. The woman: use images 1 and 2 for her exact face and image 3 for her body, her clothes and her shoes, natural proportions exactly as in image 3. {G}Same age, same hair, skin fresh and even as in the photos, relaxed forehead. SCENE: a living room in the late evening with a smooth greige wall, white skirting board and pale oak floor. On the left edge a tall window with white curtains and snowy fir trees outside in dark blue dusk, in front of it a slim olive tree in a grey pot. On the wall, very large, about two metres high, the number 2027 in two rows: \"20\" on top, \"27\" directly below, each digit thick, rounded and clearly readable, built from fluffy white cotton-wool clouds glued to the wall. Warm LED light glows from inside the cotton, so all four digits shine golden like lit clouds. On the cotton: small burgundy velvet bows, gold and burgundy baubles, small gold stars. One large gold folded paper star above the top row is lit from the inside and shines warm gold. A thin cable runs from the lower right digit to a wall socket. She stands on the left beside the digits, full body, turned to them, both hands together near her chin, her face turned towards the camera, warm golden light on her face, soft closed-mouth smile, no teeth visible. She does not cover any digit. The room is dark with deep warm shadows in the corners and on the ceiling, the glowing number and the star are the only lamps, her face stays clearly visible. No other text, no watermark.", "p2": "Create an image, vertical 9:16, same framing as image 1. Use the photo in image 1 as the base: same room, camera position, window, curtain, olive tree, floor, wall socket and cable, the same woman with the same face, same hair, {g}, same clothes and shoes. The cotton number \"20\" above \"27\" keeps exactly the same size, shape and place. CHANGE ONLY THIS: it is a bright winter day, soft daylight from the window, all LED lights off. The number is completely undecorated, only plain fluffy white cotton wool: no bows, no baubles, no stars. No gold star on the wall, that part is empty. The woman crouches on the floor on the left in front of the lower digit 2, seen from the side, and presses a tuft of cotton with both hands onto the lower left edge of the lower 2, looking at her hands, mouth closed. Beside her on the floor stands an open clear plastic bag half full of white cotton wool. On the floor at the bottom right stands an open cardboard box with gold and burgundy baubles. All digits stay readable. Candid real phone photo, everything in focus, natural hands, no other text, no watermark.", "p3": "Create an image, vertical 9:16, same framing as image 1. Use the photo in image 1 as the base: same room, camera position, daylight, window, curtain, olive tree, floor, wall socket, plastic bag of cotton and cardboard box of baubles in the same places, the same woman with the same face, same hair, {g}, same clothes and shoes. CHANGE ONLY THIS: the cotton work is only half done. The top row \"20\" is covered with white cotton exactly as in image 1. The lower row \"27\" has NO cotton at all yet: there you see only a thin white LED strip, switched off, stuck flat on the bare wall as a double outline of the digits 2 and 7, exactly the same size and place as the cotton digits in image 1. The woman now stands upright on the left, seen from the side, and presses a tuft of cotton with both hands onto the lower part of the upper digit 2, looking at her hands, mouth closed. Candid real phone photo, everything in focus, natural hands, no other text, no watermark.", "p4": "Create an image, vertical 9:16, a home DIY decoration photo with the same framing as image 1. Keep from image 1: the room, camera position, daylight, window, curtain, olive tree, floor and cardboard box of baubles, and the same woman with the same face, same hair, {g}, same clothes and shoes. CHANGE ONLY THIS: an earlier step of the project, before the cotton. All four digits, \"20\" above and \"27\" below, are made of a thin LED strip on the wall as a double outline, in the same size and place as in image 1; the upper 2 and 0 look like the lower 2 and 7. There is no cotton on the wall and no bag on the floor. The LED strips are switched on and glow warm white. The woman crouches on the floor at the bottom right beside the cardboard box, seen from the side, and presses the small switch on the thin white cable of the LED strip, looking at it with a calm face. All four digits stay fully visible. Candid real phone photo, everything in focus, natural hands, no other text, no watermark.", "p5": "Create an image, vertical 9:16, a home DIY decoration photo with the same framing as image 1. Keep from image 1: the room, camera position, daylight, window, curtain, olive tree, floor and cardboard box of baubles, and the same woman with the same face, same hair, {g}, same clothes and shoes. CHANGE ONLY THIS: it is the very first step of the project. The wall is empty except for one single piece: the rounded top arc of the upper left digit 2, made of the glowing warm white LED strip, in exactly the same place and size as in image 1. The 0 and the lower 2 and 7 are not there yet, that wall area is plain. The rest of the glowing LED strip hangs down loosely from the arc to a small white reel on the floor. The woman stands upright on the left, seen from the side, both arms raised, and presses the LED strip onto the wall at the arc with her fingers, looking at it with a calm face. Beside her on the floor stands an open clear plastic bag full of white cotton wool. Candid real phone photo, everything in focus, natural hands, shoes visible, no text, no watermark.", "p6": "Create an image, vertical 9:16, same framing as image 1. Use the photo in image 1 as the base: the same room, same camera position, same window, curtain, olive tree, floor, wall socket and cable, the same woman with the same face, same hair, {g}, same clothes and shoes. The cotton number \"20\" above \"27\" keeps exactly the same size, shape, place and the same bows, baubles and stars. CHANGE ONLY THIS: it is bright winter daylight now, neutral soft white light from the window, white snow outside. All LED lights are switched off, the cotton is plain matte white with no glow. The large gold star above the digits is gone, that part of the wall is empty. The woman stands a little closer to the wall, turned to it in profile, leaning slightly forward, and with one hand she fixes a gold bauble on the lower digit 7, looking at her hand. She does not cover the other digits. One burgundy bauble lies on the floor near the wall. Candid real phone photo, everything in focus, natural hands, no other text, no watermark.", "p7": "Create an image, vertical 9:16, same framing as image 1. Use the photo in image 1 as the base: same room, same camera position, same daylight, same decorated white cotton number \"20\" above \"27\" with exactly the same bows, baubles and stars, LED lights off, the same woman with the same face, same hair, {g}, same clothes and shoes. CHANGE ONLY THIS: a small light wooden two-step stool stands on the floor on the left in front of the wall, beside the number. The woman stands on the top step of the stool, seen from the side, stretches both arms up and holds a large gold folded paper star flat against the wall, centred above the top row. She looks up at the star, mouth closed. The burgundy bauble on the floor is gone. She covers as little of the digits as possible, the number stays readable. Candid real phone photo, everything in focus, natural hands, full body and stool visible, no other text, no watermark.", "p8": "Create an image, vertical 9:16, a cosy New Year home decoration photo. Use image 1 as the base and keep the whole scene as it is: room, camera position, woman, {gl}, clothes, pose, olive tree, and the cotton number \"20\" above \"27\" with all its decorations. Change only the lighting: late at night, the room is very dark with deep black-brown shadows in the corners, on the ceiling and on the floor, almost black blue dusk in the window. The four cotton digits glow strongly golden and are the main lamp. The large gold star above the number shines bright warm gold. Warm golden light only on the wall close to the number and on the side of the woman, her face stays recognisable. She smiles softly with closed lips. Everything in focus, no other text, no watermark.", "p9": "Create an image, vertical 9:16, a cosy New Year home decoration photo. Use image 1 as the base and keep the room, camera position, dark evening light, olive tree, the glowing cotton number \"20\" above \"27\" with all its decorations and the glowing star exactly as they are. Change only the woman: same woman, same hair, clothes and shoes, but now she crouches on the floor on the right side below the 7, seen from the side, one hand on the small white switch of the cable near the wall socket. She has just switched the lights on and looks up at the glowing number. She is mostly a soft dark silhouette with a warm golden rim of light. She does not cover the digits. Everything in focus, natural hands, no other text, no watermark.", "p10": "Create an image, vertical 9:16, a close-up detail photo from the same home DIY project as image 1. Same wall colour, same sleeves as the woman in image 1. The frame shows only two hands and the wall: one woman's hand enters from the bottom left and holds the right end of a flat white LED strip between thumb and index finger, the other hand holds the strip at the left edge of the frame. The strip runs slightly diagonally across the middle of the picture, with small square LEDs glowing warm white. Natural real skin, neat short nails with a natural pink polish, five fingers on each hand, no rings. The wall behind is plain, softly lit by the warm LEDs. No face, no digits in the frame. Candid real phone photo, sharp hands and strip, no text, no watermark.", "p11": "Create an image, vertical 9:16, a close-up detail photo from the same home DIY project as image 1. Same wall colour, same white fluffy cotton wool number, same sleeves as the woman in image 1, soft daylight. The frame shows only two hands and forearms coming in from the left edge, pressing white cotton wool with spread fingers onto one thick cotton-covered digit stroke that runs from the top to the bottom of the picture. The cotton fills most of the frame in many soft round tufts, on the left and right side a strip of the plain wall is visible. Natural real skin, neat short nails with a natural pink polish, five fingers on each hand, no rings. No face in the frame. Candid real phone photo, sharp hands and cotton texture, no text, no watermark.", "pv": "@image1 is the woman's face; use it only to keep her identical, never show it as a picture. @image2 = first frame. @image3 = hands with the LED strip. @image4 = LED digits finished. @image5 = cotton half done. @image6 = cotton finished. @image7 = hands on the cotton. @image8 = decorated. @image9 = star. @image10 = lights on. @image11 = exact last frame.\n\nVertical 9:16 realistic phone video of a home DIY. Exactly one woman, same face, hair{gv} and clothes as in the images. [Camera locked on a tripod in every wide shot, same framing.] Hard cuts. The finished number on the wall is always \"20\" above \"27\", same size, same place, it never changes shape.\n\n[0-1.5s] Start exactly on @image2. She presses the glowing LED strip onto the wall; two quick jump cuts, each time more of the thin glowing digits from @image4 is on the wall.\n[1.5-3s] Hard cut to @image3. [Close-up.] The fingers slide along the strip and press it flat.\n[3-3.9s] Hard cut to @image4. Crouching, she presses the small switch; at 3.5s all LED strips go off.\n[3.9-5.6s] Hard cut to @image5. Standing, she presses cotton onto the upper 2; one small tuft falls to the floor.\n[5.6-6.5s] Hard cut to @image6. Crouching, she fills the last gap in the lower 2.\n[6.5-7.8s] Hard cut to @image7. [Close-up.] Both hands press the soft cotton.\n[7.8-9s] Hard cut to the wide shot, plain cotton digits as in @image6. Standing, she fixes burgundy bows and gold baubles; one quick jump cut, more decorations.\n[9-10.2s] Hard cut to @image8. She fixes the last gold bauble on the 7; one burgundy bauble has dropped and rolls on the floor.\n[10.2-12.4s] Hard cut to @image9. On the wooden stool she fixes the gold star, lets go, the star stays on the wall, she smooths her hair.\n[12.4-13.5s] Hard cut to @image10, dark evening room, the glowing cotton digits and the star are the only light, it stays this dark until the end. She stands up and walks to the left.\n[13.5-15s] Standing on the left she looks up at the digits, hands near her chin, then turns her face to the camera and ends exactly on @image11.\n\nReal-time speed, no morphing. Natural hands with five fingers. Mouth closed, no teeth. No extra text. Sound: strip pressed on the wall, soft cotton rustle, one bauble hitting the wooden floor, one switch click at 3.5s and one at 12.4s. No speech, no dialogue, no voices, nobody says a word. No music."};
+let st={};try{st=JSON.parse(localStorage.getItem('wolke')||'{}')||{}}catch(e){}
+const merk=()=>{try{localStorage.setItem('wolke',JSON.stringify(st))}catch(e){}};
+const melde=t=>{const i=$('info');i.textContent=t;i.classList.add('an');clearTimeout(melde.t);melde.t=setTimeout(()=>i.classList.remove('an'),2200)};
+const text=()=>{for(const k in P)$(k).textContent=P[k].replaceAll('{G}',st.b?'She wears her glasses from images 1 and 2, clearly visible on her face. ':'She wears no glasses. ').replaceAll('{g}',st.b?'same glasses':'no glasses').replaceAll('{gl}',st.b?'her face and glasses':'her face').replaceAll('{gv}',st.b?', glasses':'');document.querySelectorAll('.wahl button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===(st.b||'')))};
+text();
+$('sw').addEventListener('click',()=>{const an=$('bu').classList.toggle('an');$('sw').setAttribute('aria-checked',an);$('swt').textContent=an?'Licht ausmachen':'Licht anmachen'});
+document.querySelector('.wahl').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;st.b=q.dataset.v;text();merk()});
+document.addEventListener('click',async e=>{const q=e.target.closest('[data-k]');if(!q)return;const p=$(q.dataset.k);try{await navigator.clipboard.writeText(p.textContent);melde('Kopiert')}catch(_){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}melde(ok?'Kopiert':'Text ist markiert, jetzt kopieren')}});
+$('pf').innerHTML=[['Dein Gesicht','Leg ein echtes Foto neben Bild 1. Stimmen Augen, Nase und Alter? Wenn nicht, mach Bild 1 neu, bevor du weitergehst.'],['Deine Brille','In meinem ersten Versuch hat Gemini sie weggelassen. Schau in jedem Bild nach.'],['Die Zahl','Oben 20, unten 27, in jedem Bild gleich gross und am selben Platz.'],['Die Hände','Fünf Finger an jeder Hand, auch in den Nahaufnahmen.'],['Der Schalter','In Bild 4 kannst du ein Stück der 7 verdecken. Stört dich das, mach das Bild noch einmal.'],['„KI-generiert“ steht drauf','Klein in der Ecke reicht. Deine Leute sollen wissen, was sie sehen.']].map(([a,t],i)=>`<li><label><input type="checkbox" id="h${i}"><span><b>${a}</b>${t}</span></label></li>`).join('');
+(Array.isArray(st.h)?st.h:[]).forEach((v,i)=>{if($('h'+i))$('h'+i).checked=v===true});
+$('pf').addEventListener('change',()=>{st.h=[...document.querySelectorAll('#pf input')].map(q=>q.checked);merk()});
+}
+</script>
+</body>
+</html>
