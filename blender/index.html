@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aus einer grauen Figur wirst du</title>
+<meta name="description" content="Blender, Claude und Happy Wan: So baust du ein Bewegungsvideo und setzt dich hinein. Mit drei Prompts zum Kopieren.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Aus einer grauen Figur wirst du">
+<meta property="og:description" content="Blender, Claude und Happy Wan: mit drei Prompts zum Kopieren.">
+<meta property="og:image" content="https://avramovaliliya-ui.github.io/mein-erstes-projekt/blender/titel.jpg">
+<style>
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--creme:#faf8fd;--sand:#eee8f6;--tinte:#221a2e;--gold:#6b4a9a;--linie:#cbb9e3;--punkt:#d6c6ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(#fbf9fe,#ebe3f5);color:var(--tinte);font:500 16.5px/1.55 Montserrat,system-ui,sans-serif;overflow-wrap:break-word}
+main,footer{max-width:660px;margin:auto;padding:0 20px}
+h1{font-size:clamp(37px,10.6vw,60px);line-height:1.04;letter-spacing:-.02em;font-weight:850;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(27px,7.4vw,36px);line-height:1.12;letter-spacing:-.015em;font-weight:850;margin:0 0 16px}
+h1 span,h2 span{color:var(--gold)}
+h3{font-size:16.5px;margin:0 0 2px;font-weight:750}
+p{margin:0 0 12px}b{font-weight:750}
+section{padding:30px 0 22px;scroll-margin-top:8px}
+.start{padding:34px 0 0}
+.start .knopf{margin-top:8px}
+.bild{display:block;width:100%;height:auto;border-radius:22px;margin-top:26px}
+.klein{font-size:14px;line-height:1.5}
+.knopf{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:13px 20px;border:0;border-radius:27px;background:var(--tinte);color:#fff;font:750 17px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.knopf:active{background:#43345a}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.karte{border:1.5px solid var(--linie);border-radius:22px;background:#fff;padding:20px;margin:0 0 16px}
+.karte.sand{background:var(--sand)}
+.karte>:last-child{margin-bottom:0}
+.titelchen{color:var(--gold);font-weight:750;font-size:15px;margin-bottom:10px}
+.marke{display:inline-block;background:var(--tinte);color:#fff;border-radius:20px;padding:6px 14px;font-weight:750;font-size:14px;margin-bottom:14px}
+.ptext{margin-bottom:18px;user-select:text;-webkit-user-select:text}
+ol{list-style:none;padding:0;margin:0}
+ol li{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-top:1px solid #e2d7f0}
+ol li:first-child{border:0;padding-top:0}ol li:last-child{padding-bottom:0}
+ol .z{width:38px;height:38px;border-radius:50%;background:var(--punkt);display:grid;place-items:center;font-weight:850}
+ol p{margin:0}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 0;border-top:1px solid var(--linie);text-align:left;font-weight:500;vertical-align:middle}
+tr:first-child>*{border:0}
+td:first-child{width:66px}td:first-child img{display:block;width:50px;height:44px;object-fit:contain}
+td:last-child{text-align:right;font-weight:750;color:var(--gold);white-space:nowrap}
+.inserat{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:start}
+.inserat img{width:100%;height:auto;border-radius:14px;display:block}
+.inserat p{margin:0 0 4px;font-size:15px}
+.preis{color:var(--gold);font-weight:750}
+.ende{background:var(--tinte);color:#fff;border-radius:22px;padding:22px;margin:8px 0 30px}
+.ende p{margin:0 0 16px}.ende p b{display:block;font-size:20px;line-height:1.3}
+.ende a:not(.knopf){color:#d9c6f5;font-weight:750;display:inline-block;padding:4px 0}
+.ende .knopf{background:#d9c6f5;color:var(--tinte)}
+footer{padding-bottom:36px;color:#54476a}
+footer a{color:inherit}
+#info{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinte);color:#fff;border:1.5px solid var(--punkt);padding:12px 20px;border-radius:26px;font-weight:750;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#info.an{opacity:1}
+@media(max-width:380px){.inserat{grid-template-columns:1fr}.inserat img{max-width:190px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#info{transition:none}}
+.ptext{white-space:pre-line}code{font:600 15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}td:first-child{width:auto}td:last-child{white-space:normal;padding-left:14px}</style>
+</head>
+<body>
+<main>
+<section class="start">
+<h1>Aus einer grauen Figur <span>wirst du</span></h1>
+<p>So ist mein Grimassen-Video entstanden: Claude baut die Bewegung in Blender, die Video-KI setzt dich hinein. Filmen musst du dich dafür nicht, ein Foto reicht.</p>
+<a class="knopf" href="#los">Los geht’s</a>
+<img class="bild" src="titel.jpg" width="1080" height="1330" alt="Oben Liliya, die mit dem Finger ihre Backe zieht, darunter dieselbe Grimasse als graue Figur in Blender. KI-generiertes Bild.">
+</section>
+<section id="los">
+<h2>Der Weg <span>in vier Schritten</span></h2>
+<div class="karte"><ol><li><span class="z">1</span><div><h3>Blender mit Claude verbinden</h3><p>Einmal einrichten, dauert ein paar Minuten.</p></div></li><li><span class="z">2</span><div><h3>Graues Bewegungsvideo bauen</h3><p>Du beschreibst, was passiert. Claude baut es.</p></div></li><li><span class="z">3</span><div><h3>Ein Bild von dir machen</h3><p>Porträt von vorn, mit dem Outfit, das du im Video trägst.</p></div></li><li><span class="z">4</span><div><h3>Beides in die Video-KI geben</h3><p>Bild und graues Video zusammen hochladen, Prompt dazu, fertig.</p></div></li></ol></div>
+<div class="karte sand">
+<p class="titelchen">Was es kostet (Stand Januar 2027)</p>
+<table>
+<tr><td>Blender und die Verbindung</td><td>gratis</td></tr>
+<tr><td>Claude Pro, Claude Code ist dabei</td><td>20 $ im Monat</td></tr>
+<tr><td>Higgsfield Starter, 270 Credits</td><td>19 $ im Monat</td></tr>
+<tr><td>Happy Wan in 720p, 10 Sekunden</td><td>20 Credits</td></tr>
+</table>
+</div>
+</section>
+<section id="s1">
+<h2>Schritt 1: <span>Verbinden</span></h2>
+<div class="karte"><ol><li><span class="z">1</span><div><h3>Blender laden</h3><p>Gratis auf <a href="https://www.blender.org/download/" rel="noopener">blender.org</a>. Einmal öffnen und wieder schließen.</p></div></li><li><span class="z">2</span><div><h3>Zwei Zeilen eingeben</h3><p>Öffne in Windows das Programm „Terminal“. Gib die erste Zeile ein, öffne danach ein neues Terminal und gib die zweite ein.</p></div></li><li><span class="z">3</span><div><h3>Alles neu starten</h3><p>Claude ganz beenden und wieder öffnen. Blender öffnen und offen lassen.</p></div></li><li><span class="z">4</span><div><h3>Testen</h3><p>Schreib Claude: „Bau in Blender einen roten Würfel.“ Siehst du ihn, steht die Verbindung.</p></div></li></ol></div>
+<div class="karte prompt"><p class="marke">Zeile 1</p><p class="ptext"><code id="c1">winget install --id=astral-sh.uv -e</code></p><button class="knopf" type="button" data-kopie="c1">Zeile 1 kopieren</button></div>
+<div class="karte prompt"><p class="marke">Zeile 2</p><p class="ptext"><code id="c2">uvx mcp-for-blender setup</code></p><button class="knopf" type="button" data-kopie="c2">Zeile 2 kopieren</button></div>
+<p class="klein">Auf dem Mac heißt die erste Zeile <code>brew install uv</code>. „MCP for Blender“ ist ein freies Zusatzprogramm und kommt nicht von Blender selbst. Die offizielle Seite ist <a href="https://github.com/ahujasid/mcp-for-blender" rel="noopener">hier auf GitHub</a>.</p>
+</section>
+<section id="s2">
+<h2>Schritt 2: <span>Bewegung bauen</span></h2>
+<div class="karte prompt"><p class="marke">Für Claude, mit offenem Blender</p><p class="ptext" id="p1">Du arbeitest in Blender. Bau mir ein graues Bewegungsvideo als Vorlage für eine Video-KI.
+
+Figur: eine einfache graue Frau, Kopf bis Brust, mit beweglichem Gesicht, Händen und einzelnen Fingern. Nimm dafür eine freie Figur, zum Beispiel aus MakeHuman.
+Format: hochkant 9:16, 24 Bilder pro Sekunde, [LÄNGE, zum Beispiel 10] Sekunden, eine einzige Einstellung ohne Schnitt.
+Kamera: frontal auf Augenhöhe, [zum Beispiel: fährt ab Sekunde 5 langsam näher].
+
+Ablauf:
+0 bis 2 s: [ZUM BEISPIEL: schaut ruhig in die Kamera]
+2 bis 5 s: [HANDLUNG]
+5 bis 8 s: [HANDLUNG]
+8 bis 10 s: [HANDLUNG, am Ende still halten]
+
+Jede Bewegung ist schnell und klar, danach hält sie kurz still. Hände gehen nie durch das Gesicht.
+Zeig mir zuerst nur ein Standbild pro Haltung. Wenn ich Ja sage, rendere das ganze Video als MP4 in 720 x 1280.</p><button class="knopf" type="button" data-kopie="p1">Prompt 1 kopieren</button></div>
+<div class="karte sand"><p class="titelchen">Ehrlich gesagt</p><p>Das klappt selten beim ersten Mal. Bei mir waren es mehrere Runden, bis Hände und Gesicht gestimmt haben. Fang mit 5 bis 10 Sekunden und zwei Bewegungen an.</p></div>
+</section>
+<section id="s3">
+<h2>Schritt 3: <span>Dein Bild</span></h2>
+<p>Lade ein scharfes Foto von dir in Gemini und schick diesen Prompt dazu. Schau dir das Ergebnis groß an: Bist das wirklich du? Wenn nicht, mach es noch einmal.</p>
+<div class="karte prompt"><p class="marke">Für Gemini, mit deinem Foto</p><p class="ptext" id="p2">A high-end studio beauty portrait, vertical 9:16, chest-up, strictly frontal, camera at eye level, face large and sharp, both shoulders visible. The woman is the woman from image 1: her exact face, same age, same hair, same glasses if she wears any. Skin fresh, smooth and even as in image 1. Clothes: [YOUR OUTFIT]. Makeup: [YOUR MAKEUP]. Calm neutral expression, lips closed, looking straight into the camera. Plain seamless [COLOUR] studio backdrop. Very soft large frontal light, bright and clear. Real photograph, real skin. No hands in the frame, no text, no logo.</p><button class="knopf" type="button" data-kopie="p2">Prompt 2 kopieren</button></div>
+</section>
+<section id="s4">
+<h2>Schritt 4: <span>Das Video</span></h2>
+<p>Öffne Happy Wan in Higgsfield. Lade dein Bild als Bild-Referenz hoch, nicht als Startbild, und das graue Video als Video-Referenz.</p>
+<div class="karte prompt"><p class="marke">Für Happy Wan</p><p class="ptext" id="p3">One continuous [LENGTH]-second vertical 9:16 take, no cuts. Photoreal live-action studio film, soft key light from camera left, real skin that stretches and folds with every expression.
+
+IMAGE 1 is the woman. Use it only for her face, hair, glasses, makeup, clothes and backdrop. It is not a start frame.
+VIDEO 1 is a grey 3D motion reference. Use it only for movement: body, head, hands, every finger, facial expression, timing, camera and framing. Match it beat for beat. Never copy its grey material, bald head or flat light.
+
+TIMING:
+0.0-2.0s: [WHAT SHE DOES]
+2.0-5.0s: [WHAT SHE DOES]
+5.0-8.0s: [WHAT SHE DOES]
+8.0-10.0s: [WHAT SHE DOES, then she holds still]
+
+Same woman, hair, clothes and jewellery in every frame. Five fingers per hand, natural even teeth, hands never pass through the face.
+
+AUDIO: no music, no speech, only quiet studio sound.
+NEGATIVE: no text, no cuts, no grey mannequin, no bald head, no plastic skin, no extra fingers, no morphing face, no slow motion.</p><button class="knopf" type="button" data-kopie="p3">Prompt 3 kopieren</button></div>
+<div class="karte sand"><p class="titelchen">Spar dir Credits</p><p><b>Erst 6 Sekunden testen.</b> Nimm die schwierigste Stelle aus deinem grauen Video. Bei mir hat der Test 12 Credits gekostet, und ich habe sofort gesehen, was im Prompt noch fehlt.</p><p><b>Schreib die Sekunden dazu.</b> Ohne genaue Zeiten hört eine Bewegung zu früh auf.</p></div>
+<p>Schreib „KI-generiert“ dazu, wenn du dein Video postest.</p>
+</section>
+<div class="ende"><p><b>Welche Grimasse machst du zuerst?</b><a href="https://www.instagram.com/liliyaavramova.ki" rel="noopener">Zeig sie mir: @liliyaavramova.ki</a></p><a class="knopf" href="#los">Nochmal von vorn</a></div>
+</main>
+<footer class="klein"><p>Bilder KI-generiert. <a href="https://www.liliyaavramova.com" rel="noopener">liliyaavramova.com</a></p></footer>
+<div id="info" role="status" aria-live="polite"></div>
+<script>
+{
+const info=document.getElementById('info');let uhr;
+const melde=t=>{info.textContent=t;info.classList.add('an');clearTimeout(uhr);uhr=setTimeout(()=>info.classList.remove('an'),2600)};
+document.querySelectorAll('[data-kopie]').forEach(k=>{const name=k.textContent;k.addEventListener('click',async()=>{
+ const p=document.getElementById(k.dataset.kopie);let ok=false;
+ try{await navigator.clipboard.writeText(p.textContent);ok=true}catch(e){
+  const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);
+  try{ok=document.execCommand('copy')}catch(_){}
+ }
+ melde(ok?'Kopiert. Jetzt einfügen und die Klammern ausfüllen.':'Der Text ist markiert. Halte ihn gedrückt und tippe auf Kopieren.');
+ if(ok){k.textContent='Kopiert ✓';setTimeout(()=>k.textContent=name,2600)}
+})});
+}
+</script>
+</body>
+</html>
